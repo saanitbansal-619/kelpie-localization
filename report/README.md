@@ -7,12 +7,12 @@ Use the course report template. Separate simulated, bench, and underwater claims
 - Algorithms and tests: [src](../src/), [theory notes](../docs/theory/), [tests](../tests/).
 - Simulation studies and their numerical results: [research index](../docs/RESEARCH_INDEX.md).
 - Virtual acquisition on synthetic records: [summary](../results/virtual_validation/summary.md). `physical_measurement` in that run is false.
-- V6 mechanical files and manufacturing notes: [hardware/mechanical](../hardware/mechanical/documentation/README.md). Assembly is reported complete. Photos and measured coordinates are absent.
+- V6 mechanical files and manufacturing notes: [hardware/mechanical](../hardware/mechanical/documentation/README.md). Assembly is reported complete. The assembled frame is shown in [assembled_v6_frame.webp](../hardware/mechanical/photos/assembled_v6_frame.webp). Measured coordinates are absent.
 - Uno R4 pinger sketch and the reported serial bring-up: [pinger notes](../hardware/pinger/documentation/README.md). No scope or acoustic evidence is stored.
 
 ## Pending evidence
 
-Electrical bench captures, receiving-chain checks, synchronized physical acquisition, underwater localization, assembly photos, measured hydrophone coordinates, wiring notes, purchased-item costs, team contributions, and verified references.
+Electrical bench captures, receiving-chain checks, synchronized physical acquisition, underwater localization, measured hydrophone coordinates, wiring notes, purchased-item costs, team contributions, and verified references.
 
 ## Do not cite as measurements
 

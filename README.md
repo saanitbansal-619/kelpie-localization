@@ -8,13 +8,19 @@ Four-hydrophone acoustic localization for a RoboSub vehicle. The Python pipeline
 | --- | --- |
 | Simulation research | Complete. Recorded studies are in [the research index](docs/RESEARCH_INDEX.md). |
 | Virtual acquisition validation | Complete on synthetic records. No oscilloscope was connected. |
-| Mechanical assembly | V6 frame reported assembled. CAD is in [hardware/mechanical](hardware/mechanical/documentation/README.md). Measured sensor coordinates and photos are not in the repository. |
+| Mechanical assembly | V6 frame reported assembled. CAD is in [hardware/mechanical](hardware/mechanical/documentation/README.md). The assembly photograph is in [Mechanical prototype](#mechanical-prototype). Measured sensor coordinates are not in the repository. |
 | Pinger firmware | Uno R4 Minima sketch uploaded and serial commands reported working. See [pinger notes](hardware/pinger/documentation/README.md). |
 | Electrical bench | Pending. Driver, receiving chain, and scope captures are not recorded. |
 | Physical acquisition | Pending. The Keysight reader is implemented and covered by a mock. |
 | Underwater localization | Pending. |
 
 Nominal array used for the selected prototype: 3+1, 250 mm triangle, 400 mm vertical separation. Nominal coordinates are not a measurement of the built frame.
+
+## Mechanical prototype
+
+Assembled V6 hydrophone frame. The photograph shows the built array. It is not a measurement of hydrophone coordinates.
+
+![Assembled V6 hydrophone frame](hardware/mechanical/photos/assembled_v6_frame.webp)
 
 ## Layout
 
