@@ -43,3 +43,26 @@ SHA-256 comparison found files that match across studies. They stay in each stud
 | `b8a2068a5b90` | Change #2 source positions in both geometry-pair arrays |
 
 The matching plots for those tetrahedral reruns were also identical to the original noise-study and waveform-study figures. Geometry-pair summary CSVs differ from the original summaries, so both copies remain.
+
+## Historical paths in recorded manifests
+
+`run_manifest.json` files were not rewritten. A path string inside one is the directory at the time of that run. Use this table to find the same files now.
+
+| Path recorded at run time | Current location |
+| --- | --- |
+| `simulations/geometry_study/results/` | `results/simulation/geometry_study/` |
+| `simulations/geometry_study/figures/` | `results/simulation/geometry_study/figures/` |
+| `simulations/hydrophone_count_study/results/` | `results/simulation/hydrophone_count_study/` |
+| `simulations/hydrophone_count_study/figures/` | `results/simulation/hydrophone_count_study/figures/` |
+| `simulations/noise_study/results/` | `results/simulation/noise_study/` |
+| `simulations/noise_study/figures/` | `results/simulation/noise_study/figures/` |
+| `simulations/waveform_study/results/` | `results/simulation/waveform_study/` |
+| `simulations/waveform_study/figures/` | `results/simulation/waveform_study/figures/` |
+| `results/` when it meant the geometry-pair outputs (`tetrahedral/`, `three_plus_one/`, `geometry_comparison/`) | `results/simulation/geometry_pair/` |
+| `results_h4_height_study/` | `results/simulation/h4_height_study/` |
+| `results_joint_geometry_optimization/` | `results/simulation/joint_geometry_study/` |
+| `results_scope_validation/` | `results/virtual_validation/` |
+| `plots/` | `results/simulation/tdoa_demo/` |
+| `data/raw/synthetic_4ch_capture.npz` | `data/synthetic/synthetic_4ch_capture.npz` |
+
+The bare `results` entry in the H4 and joint `protected_result_directories` lists is that old geometry-pair folder. It is not the current `results/` parent. Changelog entries dated before 2026-12-10, and the snapshots in `docs/history/`, use these same historical names. `arduino_pinger/` in those snapshots is now `hardware/pinger/` for the active Uno R4 sketch and `archive/firmware_uno_r3/` for the AVR sketch. `robosub_pvc_cad_v2/` is `archive/cad_v2/`.

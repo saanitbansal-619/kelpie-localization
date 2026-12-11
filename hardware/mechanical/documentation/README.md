@@ -1,6 +1,6 @@
 # RoboSub V6 mechanical manufacturing notes
 
-Supplied V6 exports. Geometry was not edited or regenerated during repository cleanup. Historical V2 CAD is in rchive/cad_v2/.
+Supplied V6 exports. Geometry was not edited or regenerated during repository cleanup. Historical V2 CAD is in `archive/cad_v2/`.
 
 | Kind | Location |
 | --- | --- |

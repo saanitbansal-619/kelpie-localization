@@ -8,12 +8,18 @@
 * The supplied V6 CAD archive is imported under `hardware/mechanical/cad/`, with ABS and TPU STEP and STL files separated. Geometry was not edited
 * The Uno R4 Minima sketch in the working tree is the active pinger firmware. The Uno R3 Timer1 sketch and its AVR notes are in `archive/firmware_uno_r3/`
 * Duplicate H4 height plots that matched the per-change plot folders were removed. The Change #2 manifest that matched the study-level manifest was removed
+* `docs/RESEARCH_INDEX.md` maps path strings still stored in `run_manifest.json` to the directories above. Those JSON files were not rewritten
+
+### Fixed
+
+* `test_word_byte_order_and_unsigned` expected `(np.int8(-1) - 128) * 0.01`. NumPy 2 raises `OverflowError` because 128 does not fit in `int8`. The waveform decoder already applies publication 9018-06893 in float64, `(code - yreference) * yincrement + yorigin`, so the assertion now uses that formula. Signed BYTE `0xFF` is code -1 and scales to -1.29 V at the test preamble. Unsigned BYTE `0xFF` scales to 1.27 V. Signed WORD byte order is checked at the same scale. Localization math was not changed
+* The V6 manufacturing note pointed at the V2 archive through a corrupted `archive/cad_v2/` path
 
 ### Preserved
 
 * Experiment tables, seeds, trial counts, source positions, and geometry coordinates. Studies were not rerun
 * Cross-study files that are byte-identical but belong to separate evidence folders. Summary tables that differ were kept in both places
-* The pre-existing `tests/test_msox_acquisition.py` failure. No localization math was changed to clear it
+* Historical path strings inside recorded manifests, changelog entries before this date, and `docs/history/`
 
 ## 2026-11-03 — ambiguous TDOA solutions are rejected
 

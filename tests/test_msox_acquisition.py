@@ -62,8 +62,32 @@ def test_word_byte_order_and_unsigned() -> None:
     big = decode_waveform(encode_definite_block(b"\x01\x02"), preamble, unsigned=True, byte_order="MSBFirst")
     assert little == pytest.approx(0x0102)
     assert big == pytest.approx(0x0102)
-    signed = decode_waveform(encode_definite_block(b"\xff"), _preamble(points=1), unsigned=False, byte_order="LSBFirst")
-    assert signed == pytest.approx((np.int8(-1) - 128) * 0.01)
+    signed_word = _preamble(format_code=1, points=1, y_increment=0.01, y_reference=0)
+    word_lsb = decode_waveform(
+        encode_definite_block(b"\xfe\xff"), signed_word, unsigned=False, byte_order="LSBFirst"
+    )
+    word_msb = decode_waveform(
+        encode_definite_block(b"\xff\xfe"), signed_word, unsigned=False, byte_order="MSBFirst"
+    )
+    assert word_lsb == pytest.approx(-0.02)
+    assert word_msb == pytest.approx(-0.02)
+    byte_preamble = _preamble(points=1)
+    signed = decode_waveform(
+        encode_definite_block(b"\xff"), byte_preamble, unsigned=False, byte_order="LSBFirst"
+    )
+    unsigned_byte = decode_waveform(
+        encode_definite_block(b"\xff"), byte_preamble, unsigned=True, byte_order="LSBFirst"
+    )
+    # 0xFF as a signed BYTE is code -1. Publication 9018-06893 subtracts yreference
+    # in real arithmetic. np.int8(-1) - 128 overflows on NumPy 2 and is not that conversion.
+    signed_code = float(np.int8(-1))
+    assert signed == pytest.approx(
+        (signed_code - byte_preamble.y_reference) * byte_preamble.y_increment + byte_preamble.y_origin
+    )
+    assert unsigned_byte == pytest.approx(
+        (float(np.uint8(0xFF)) - byte_preamble.y_reference) * byte_preamble.y_increment
+        + byte_preamble.y_origin
+    )
 
 
 def test_preamble_field_order_and_ascii_format_codes() -> None:
