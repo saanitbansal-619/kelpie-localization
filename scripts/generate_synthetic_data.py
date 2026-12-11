@@ -20,7 +20,7 @@ from src.simulation import generate_synthetic_capture
 
 
 def main() -> None:
-    output_dir = PROJECT_ROOT / "data" / "raw"
+    output_dir = PROJECT_ROOT / "data" / "synthetic"
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "synthetic_4ch_capture.npz"
 

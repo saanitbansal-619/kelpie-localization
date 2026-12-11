@@ -4,8 +4,8 @@ From the project root:
 
     python simulations/joint_geometry_study/run_joint_geometry_study.py
 
-Writes ``results_joint_geometry_optimization/``. It does not modify ``results/``,
-``results_h4_height_study/``, or the earlier noise and waveform result folders.
+Writes ``results/simulation/joint_geometry_study/``. It does not modify the
+other experiment directories.
 
 ``--trials`` overrides the source count. The reported study uses the Change #2
 count, 100.
@@ -396,7 +396,7 @@ def _write_manifest(
         "snr": (["noise-free"] if config["include_noise_free"] else [])
         + [f"{float(level):.0f} dB" for level in config["snr_levels_db"]],
         "TDOA_method": "GCC-PHAT, existing src.tdoa.estimate_tdoas, search limited to that array's baseline/c",
-        "source_position_dataset": "first N rows of simulations/geometry_study/results/source_positions.csv",
+        "source_position_dataset": "first N rows of results/simulation/geometry_study/source_positions.csv",
         "ranking_rule": (
             "Accuracy rank sums median error, 95th percentile, and median angular error. "
             "Reliability rank sums success rate and catastrophic rate. "

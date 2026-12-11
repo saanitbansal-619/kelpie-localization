@@ -1,10 +1,23 @@
 # Senior design report evidence
 
-Use the course report template: abstract (150 words maximum), introduction, applicable standards, project work, conclusions, purchased items, references and optional code appendix.
+Use the course report template. Separate simulated, bench, and underwater claims.
 
-- Simulation methodology and results: [research index](../docs/RESEARCH_INDEX.md).
-- Algorithms: [source](../src/), [theory notes](../docs/), [tests](../tests/).
-- Hardware: [prototype status](../hardware/), [acquisition](../acquisition/), [pinger](../arduino_pinger/).
-- Limitations: [software audit](../SOFTWARE_READINESS_AUDIT.md), [project status](../PROJECT_STATUS.md).
+## Completed and recorded
 
-Pending evidence: actual V6 files, R4 source, photos, measured coordinates, BOM costs, bench captures, underwater results if available, team contributions and verified references. Do not label simulation or virtual captures as measured acoustic results.
+- Algorithms and tests: [src](../src/), [theory notes](../docs/theory/), [tests](../tests/).
+- Simulation studies and their numerical results: [research index](../docs/RESEARCH_INDEX.md).
+- Virtual acquisition on synthetic records: [summary](../results/virtual_validation/summary.md). `physical_measurement` in that run is false.
+- V6 mechanical files and manufacturing notes: [hardware/mechanical](../hardware/mechanical/documentation/README.md). Assembly is reported complete. Photos and measured coordinates are absent.
+- Uno R4 pinger sketch and the reported serial bring-up: [pinger notes](../hardware/pinger/documentation/README.md). No scope or acoustic evidence is stored.
+
+## Pending evidence
+
+Electrical bench captures, receiving-chain checks, synchronized physical acquisition, underwater localization, assembly photos, measured hydrophone coordinates, wiring notes, purchased-item costs, team contributions, and verified references.
+
+## Do not cite as measurements
+
+- Any file under `results/simulation/` or `results/virtual_validation/`.
+- The historical AVR compile in `archive/firmware_uno_r3/documentation/HOST_VERIFICATION.md`.
+- V2 CAD in `archive/cad_v2/`.
+
+Limitations from the 2026-11-01 audit remain in [the audit snapshot](../docs/history/SOFTWARE_READINESS_AUDIT.md). Current status is [PROJECT_STATUS.md](../PROJECT_STATUS.md).

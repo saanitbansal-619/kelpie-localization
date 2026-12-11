@@ -4,7 +4,7 @@ Run from the repository root:
 
     python -m simulations.scope_validation.run_virtual_validation
 
-Writes ``results_scope_validation/``. Does not open a VISA resource and does
+Writes ``results/virtual_validation/``. Does not open a VISA resource and does
 not read historical result folders.
 """
 

@@ -5,8 +5,7 @@ From the project root:
     python simulations/waveform_study/run_waveform_experiment.py
 
 Writes the 40 kHz SNR sweep and a smaller 25/30/35/40 kHz comparison under
-``simulations/waveform_study/results/`` and ``figures/``. The Change #1 noise
-study is not modified.
+``results/simulation/waveform_study/``. The Change #1 noise study is not modified.
 
 ``--plots-only`` rebuilds figures from the saved CSVs.
 ``--trials`` overrides the trial count for the 40 kHz sweep.
@@ -28,6 +27,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from simulations.result_paths import study_output
 from simulations.waveform_study.analysis import (
     BOOL_FIELDS,
     INT_FIELDS,
@@ -51,13 +51,13 @@ from src.tdoa import DEFAULT_SOUND_SPEED_MPS
 
 STUDY_ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = STUDY_ROOT / "configs" / "experiment.json"
-RESULTS_DIR = STUDY_ROOT / "results"
-FIGURES_DIR = STUDY_ROOT / "figures"
+RESULTS_DIR = study_output("waveform_study")
+FIGURES_DIR = RESULTS_DIR / "figures"
 RESULTS_CSV = RESULTS_DIR / "waveform_experiment_results.csv"
 SUMMARY_CSV = RESULTS_DIR / "waveform_experiment_summary.csv"
 FREQUENCY_CSV = RESULTS_DIR / "waveform_frequency_comparison.csv"
 FREQUENCY_SUMMARY_CSV = RESULTS_DIR / "waveform_frequency_summary.csv"
-SOURCE_CSV = PROJECT_ROOT / "simulations" / "geometry_study" / "results" / "source_positions.csv"
+SOURCE_CSV = study_output("geometry_study") / "source_positions.csv"
 
 
 def load_config() -> dict[str, Any]:

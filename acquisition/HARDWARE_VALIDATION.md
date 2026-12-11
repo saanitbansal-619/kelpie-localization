@@ -50,7 +50,7 @@ Use a known electrical signal from the conditioner or a function generator into 
 
 ## Evidence to keep
 
-Store notes next to the NPZ, not in `results/` or `results_h4_height_study/`.
+Store notes next to the NPZ, not inside `results/simulation/` or `results/virtual_validation/`.
 
 - `*IDN?` text
 - Conditioner gain from the datasheet, still labeled as a datasheet value

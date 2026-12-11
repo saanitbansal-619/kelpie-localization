@@ -1,5 +1,7 @@
 # RoboSub Hydrophone Localization
 
+> Historical snapshot of the simulation-phase repository layout. Paths below, including `plots/`, `data/raw/`, and the old result folders, describe that layout. Current locations are in [the research index](../RESEARCH_INDEX.md).
+
 Standalone Python pipeline for 4-hydrophone underwater acoustic localization.
 
 The long-term system is:
@@ -248,24 +250,24 @@ can support a unique 3D solution; linear and planar arrays are reported as
 failures rather than given a forced position.
 
 The write-up for a faculty reader is
-[simulations/geometry_study/PROFESSOR_SUMMARY.md](simulations/geometry_study/PROFESSOR_SUMMARY.md).
+[simulations/geometry_study/PROFESSOR_SUMMARY.md](../../simulations/geometry_study/PROFESSOR_SUMMARY.md).
 How to reproduce the study is
-[simulations/geometry_study/README.md](simulations/geometry_study/README.md).
+[simulations/geometry_study/README.md](../../simulations/geometry_study/README.md).
 
-See [docs/preprocessing_notes.md](docs/preprocessing_notes.md) for why DC
+See [docs/theory/preprocessing_notes.md](../theory/preprocessing_notes.md) for why DC
 removal, zero-phase bandpass, and a common window are required.
 
-See [docs/tdoa_notes.md](docs/tdoa_notes.md) for the TDOA sign convention,
+See [docs/theory/tdoa_notes.md](../theory/tdoa_notes.md) for the TDOA sign convention,
 GCC-PHAT, sampling limits, interpolation, and physical delay bounds.
 
-See [simulations/noise_study/README.md](simulations/noise_study/README.md)
+See [simulations/noise_study/README.md](../../simulations/noise_study/README.md)
 for the SNR definition, how the noise power is calculated, and how to read
 the localization-versus-SNR figures.
 
-See [simulations/waveform_study/README.md](simulations/waveform_study/README.md)
+See [simulations/waveform_study/README.md](../../simulations/waveform_study/README.md)
 for the pulsed pinger, fractional propagation delay, and waveform TDOA.
 
-See [simulations/geometry_pair/README.md](simulations/geometry_pair/README.md)
+See [simulations/geometry_pair/README.md](../../simulations/geometry_pair/README.md)
 for the tetrahedral versus 3+1 comparison. Those runs write under `results/`
 and leave the original noise-study and waveform-study files in place.
 
@@ -277,4 +279,4 @@ and leave the original noise-study and waveform-study files in place.
 4. Replace the simulator with recorded 4-channel captures when hardware exists. The laptop-side MSOX2014A reader is `acquisition/README.md`. It has not been run on the scope. `simulations/scope_validation/` runs synthetic records through that same record layout and the existing localizer; see `results_scope_validation/summary.md`
 5. Only then: hardware acquisition, Jetson/ROS integration, and realtime constraints
 
-Every meaningful code change is recorded in [CHANGELOG.md](CHANGELOG.md).
+Every meaningful code change is recorded in [CHANGELOG.md](../../CHANGELOG.md).

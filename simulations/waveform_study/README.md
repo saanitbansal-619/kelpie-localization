@@ -1,5 +1,7 @@
 # Pulsed-pinger waveform simulation
 
+Recorded outputs are in `results/simulation/waveform_study/`. A path written below as `results/<file>` is that directory's `<file>`. A path written as `figures/...` is `results/simulation/waveform_study/figures/...`.
+
 This folder is a **simulation**. It does not replace the chirp pipeline or the localization-versus-SNR study in `simulations/noise_study/`. Those results are left as they are.
 
 The question is whether the existing localizer can recover a pinger position when the arrival times have to be estimated from sampled hydrophone waveforms. The solver never receives the geometric travel times. Those times are kept only for scoring.
@@ -58,7 +60,7 @@ From the project root:
 python simulations/waveform_study/run_waveform_experiment.py
 ```
 
-The 40 kHz sweep uses the first 100 sources in `simulations/geometry_study/results/source_positions.csv`. Every SNR sees those same sources. The noise seed is `20261004 + trial_index` and does not depend on SNR, so each SNR scales one shared noise pattern.
+The 40 kHz sweep uses the first 100 sources in `results/simulation/geometry_study/source_positions.csv`. Every SNR sees those same sources. The noise seed is `20261004 + trial_index` and does not depend on SNR, so each SNR scales one shared noise pattern.
 
 Conditions: noise-free, 30 dB, 20 dB, 10 dB, 5 dB, 0 dB. That is 600 trials.
 

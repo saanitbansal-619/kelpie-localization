@@ -8,6 +8,6 @@ The virtual runner builds pulsed 25–40 kHz recordings with `generate_pinger_pu
 python -m simulations.scope_validation.run_virtual_validation
 ```
 
-Outputs go to `results_scope_validation/`. The command refuses to write into `results/`, `results_h4_height_study/`, or `results_joint_geometry_optimization/`. Re-running replaces this study's own files.
+Outputs go to `results/virtual_validation/`. The command refuses to write into the other experiment directories. Re-running replaces this study's own files.
 
 `summary.md` in that folder is the numerical report. It is produced from the trial table. No oscilloscope or in-water measurement is part of this command.

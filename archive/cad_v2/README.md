@@ -1,5 +1,7 @@
 # RoboSub four-hydrophone PVC prototype — CAD V2
 
+**Historical.** Superseded by the V6 ABS and TPU design in `hardware/mechanical/`. Do not use these files as the as-built specification.
+
 **Status: engineering prototype / NOT fit-tested or underwater validated.** Units: mm. Generated with CadQuery using `generate_cad.py`. Files are STEP (editable CAD geometry) and STL (mesh for slicing). Assembly STEP/STL includes *solid placeholder PVC rods and simple 12-mm-diameter sensor gauges*, not manufacturer-accurate sensors.
 
 ## Geometry

@@ -20,7 +20,7 @@ def render_readme(
     lines = [
         "# Joint H4 height and base-scale study",
         "",
-        "Synthetic Change #2 localization only. This folder is separate from `results/` and from `results_h4_height_study/`.",
+        "Synthetic Change #2 localization only. This folder is `results/simulation/joint_geometry_study/` and is separate from the other experiment directories.",
         "",
         "## Purpose",
         "",

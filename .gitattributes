@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Manufacturing files stay byte-for-byte with the supplied archive.
+hardware/mechanical/cad/** binary
+archive/RoboSub_V6_CAD.zip binary

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-10 — repository cleanup
+
+### Changed
+
+* Recorded simulation outputs now live under `results/simulation/<study>/`. Virtual acquisition output is `results/virtual_validation/`. Study runners and output guards use those directories
+* The supplied V6 CAD archive is imported under `hardware/mechanical/cad/`, with ABS and TPU STEP and STL files separated. Geometry was not edited
+* The Uno R4 Minima sketch in the working tree is the active pinger firmware. The Uno R3 Timer1 sketch and its AVR notes are in `archive/firmware_uno_r3/`
+* Duplicate H4 height plots that matched the per-change plot folders were removed. The Change #2 manifest that matched the study-level manifest was removed
+
+### Preserved
+
+* Experiment tables, seeds, trial counts, source positions, and geometry coordinates. Studies were not rerun
+* Cross-study files that are byte-identical but belong to separate evidence folders. Summary tables that differ were kept in both places
+* The pre-existing `tests/test_msox_acquisition.py` failure. No localization math was changed to clear it
+
 ## 2026-11-03 — ambiguous TDOA solutions are rejected
 
 ### Fixed

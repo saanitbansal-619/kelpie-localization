@@ -66,15 +66,32 @@ def test_direction_rule_keeps_partial_axes_and_orders_x_then_y_then_z() -> None:
 
 def test_outputs_cannot_enter_existing_result_directories() -> None:
     allowed = assert_output_path(OUTPUT_ROOT / "change_1_noise" / "raw" / "h4_pos_15cm.csv")
-    assert allowed.parent.parent.parent.name == "results_h4_height_study"
+    assert allowed.parent.parent.parent.name == "h4_height_study"
     with pytest.raises(RuntimeError):
-        assert_output_path(PROJECT_ROOT / "results" / "tetrahedral" / "change_1_noise" / "noise_experiment_results.csv")
+        assert_output_path(
+            PROJECT_ROOT
+            / "results"
+            / "simulation"
+            / "geometry_pair"
+            / "tetrahedral"
+            / "change_1_noise"
+            / "noise_experiment_results.csv"
+        )
     with pytest.raises(RuntimeError):
-        assert_output_path(PROJECT_ROOT / "results" / "geometry_comparison" / "geometry_comparison_summary.csv")
+        assert_output_path(
+            PROJECT_ROOT
+            / "results"
+            / "simulation"
+            / "geometry_pair"
+            / "geometry_comparison"
+            / "geometry_comparison_summary.csv"
+        )
     with pytest.raises(RuntimeError):
-        assert_output_path(PROJECT_ROOT / "simulations" / "noise_study" / "results" / "noise_experiment_results.csv")
+        assert_output_path(PROJECT_ROOT / "results" / "simulation" / "noise_study" / "noise_experiment_results.csv")
     with pytest.raises(RuntimeError):
-        assert_output_path(PROJECT_ROOT / "simulations" / "waveform_study" / "results" / "waveform_experiment_results.csv")
+        assert_output_path(
+            PROJECT_ROOT / "results" / "simulation" / "waveform_study" / "waveform_experiment_results.csv"
+        )
 
 
 def test_triangle_matches_the_catalog_plane() -> None:

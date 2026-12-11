@@ -30,13 +30,7 @@ from simulations.hydrophone_count_study.pipeline import (
     run_count_trial,
 )
 
-SOURCE_CSV = (
-    PROJECT_ROOT
-    / "simulations"
-    / "geometry_study"
-    / "results"
-    / "source_positions.csv"
-)
+SOURCE_CSV = PROJECT_ROOT / "results" / "simulation" / "geometry_study" / "source_positions.csv"
 
 
 def test_existing_geometry_catalog_is_still_five_arrays() -> None:

@@ -1,5 +1,7 @@
 # Hydrophone-count simulation study
 
+Recorded outputs are in `results/simulation/hydrophone_count_study/`. A path written below as `results/<file>` is that directory's `<file>`. A path written as `figures/...` is `results/simulation/hydrophone_count_study/figures/...`.
+
 This folder is a **simulation**. It is not a hardware measurement, and it does not replace the geometry study.
 
 The question is whether five or six hydrophones improve 3D localization relative to four when the physical envelope, sources, waveform, sample rate, sound speed, noise seeds, preprocessing, GCC-PHAT, and localizer are held the same. The quantity that changes is the number of sensors.
@@ -12,9 +14,9 @@ From the project root:
 python simulations/hydrophone_count_study/run_hydrophone_count_study.py
 ```
 
-Settings are in `configs/experiment.json`. Coordinates are defined only in `src/hydrophone_counts.py`. The four-hydrophone array is the existing tetrahedron from `src/geometry.py`. Source positions are read from `simulations/geometry_study/results/source_positions.csv` and are not modified.
+Settings are in `configs/experiment.json`. Coordinates are defined only in `src/hydrophone_counts.py`. The four-hydrophone array is the existing tetrahedron from `src/geometry.py`. Source positions are read from `results/simulation/geometry_study/source_positions.csv` and are not modified.
 
-Results are written only under this folder's `results/` and `figures/`.
+Results are written only under `results/simulation/hydrophone_count_study/`.
 
 ## What is held constant
 

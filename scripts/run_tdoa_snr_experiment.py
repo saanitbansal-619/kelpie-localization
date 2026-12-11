@@ -7,7 +7,7 @@ Run from the project root:
 Writes:
 
 * data/processed/tdoa_snr_results.csv
-* plots/tdoa_error_vs_snr.png
+* results/simulation/tdoa_demo/tdoa_error_vs_snr.png
 """
 
 from __future__ import annotations
@@ -222,7 +222,7 @@ def main() -> None:
 
     csv_path = PROJECT_ROOT / "data" / "processed" / "tdoa_snr_results.csv"
     _write_csv(csv_path, gcc_rows + ncc_rows)
-    plot_path = PROJECT_ROOT / "plots" / "tdoa_error_vs_snr.png"
+    plot_path = PROJECT_ROOT / "results" / "simulation" / "tdoa_demo" / "tdoa_error_vs_snr.png"
     _plot_error_vs_snr(np.asarray(SNR_LEVELS_DB), gcc_rows, ncc_rows, plot_path)
 
     print()

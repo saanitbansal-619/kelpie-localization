@@ -1,6 +1,6 @@
 """Run the 4 vs 5 vs 6 hydrophone simulation.
 
-Results are written only under ``simulations/hydrophone_count_study/``.
+Results are written only under ``results/simulation/hydrophone_count_study/``.
 The geometry-study CSVs are read and not modified.
 """
 
@@ -18,6 +18,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from simulations.result_paths import study_output
 from simulations.hydrophone_count_study.analysis import (
     comparison_rows,
     read_results,
@@ -34,7 +35,7 @@ from simulations.hydrophone_count_study.pipeline import (
 from src.hydrophone_counts import list_count_arrays, reference_tdoa_count, unordered_pair_count
 
 STUDY = Path(__file__).resolve().parent
-RESULTS = STUDY / "results"
+RESULTS = study_output("hydrophone_count_study")
 CONFIG_PATH = STUDY / "configs" / "experiment.json"
 
 

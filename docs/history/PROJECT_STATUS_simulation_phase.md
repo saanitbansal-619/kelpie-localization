@@ -1,5 +1,7 @@
 # Project status
 
+> Historical snapshot from the simulation phase. Current status is [PROJECT_STATUS.md](../../PROJECT_STATUS.md).
+
 ## Current phase
 
 Two simulation studies. Neither is a hardware validation.

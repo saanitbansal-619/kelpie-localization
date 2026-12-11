@@ -1,40 +1,47 @@
-# Kelpie — RoboSub acoustic localization
+# Kelpie localization
 
-Four-hydrophone underwater acoustic localization research and prototype. The Python pipeline uses shared-window preprocessing, GCC-PHAT time differences of arrival and nonlinear localization.
+Four-hydrophone acoustic localization for a RoboSub vehicle. The Python pipeline estimates time differences of arrival with GCC-PHAT and solves for source position. Simulation studies are complete. Underwater localization has not been measured.
 
-## Status (2026-12-10)
+## Status
 
-- Simulation studies and virtual acquisition validation are recorded in the repository.
-- Selected prototype: 3+1 array, nominal 250 mm triangle and 400 mm vertical separation.
-- Mechanical assembly and acceptance checks reported complete by the project team; measured coordinates and photos still need to be committed.
-- Arduino Uno R4 firmware upload and serial commands reported working; the tracked firmware remains the legacy AVR implementation until the actual R4 source is added.
-- Pinger waveform, receiving electronics, synchronized physical acquisition and underwater localization remain unvalidated.
+| Area | State |
+| --- | --- |
+| Simulation research | Complete. Recorded studies are in [the research index](docs/RESEARCH_INDEX.md). |
+| Virtual acquisition validation | Complete on synthetic records. No oscilloscope was connected. |
+| Mechanical assembly | V6 frame reported assembled. CAD is in [hardware/mechanical](hardware/mechanical/documentation/README.md). Measured sensor coordinates and photos are not in the repository. |
+| Pinger firmware | Uno R4 Minima sketch uploaded and serial commands reported working. See [pinger notes](hardware/pinger/documentation/README.md). |
+| Electrical bench | Pending. Driver, receiving chain, and scope captures are not recorded. |
+| Physical acquisition | Pending. The Keysight reader is implemented and covered by a mock. |
+| Underwater localization | Pending. |
 
-## Repository guide
+Nominal array used for the selected prototype: 3+1, 250 mm triangle, 400 mm vertical separation. Nominal coordinates are not a measurement of the built frame.
 
-| Location | Purpose |
-|---|---|
-| [src](src/) | Signal processing and localization |
-| [acquisition](acquisition/) | Capture interfaces and virtual acquisition |
-| [simulations](simulations/) | Reproducible study code |
-| [Research index](docs/RESEARCH_INDEX.md) | Study outputs and evidence |
-| [arduino_pinger](arduino_pinger/) | Legacy AVR firmware and verification procedures |
-| [hardware](hardware/) | Current prototype documentation |
-| [archive/cad_v2](archive/cad_v2/) | Superseded mechanical design |
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| [src](src/) | Preprocessing, GCC-PHAT, geometry, localization |
+| [acquisition](acquisition/) | MSOX2014A reader and in-memory mock |
+| [simulations](simulations/) | Study runners. They read and write the result directories below |
+| [results/simulation](results/simulation/) | Recorded simulation outputs, one directory per study |
+| [results/virtual_validation](results/virtual_validation/) | Synthetic acquisition-to-localization run |
+| [hardware](hardware/) | V6 mechanical files and the active R4 pinger |
+| [data](data/) | Synthetic captures and processed demo tables |
 | [tests](tests/) | Software regression tests |
-| [report](report/) | Final report evidence index |
+| [archive](archive/) | V2 CAD and the Uno R3 pinger |
+| [docs](docs/) | Theory notes, research index, and historical snapshots |
+| [report](report/) | Evidence index for the senior design report |
 
-## Quick start
+## Run the tests
 
-Python 3.11 or newer. From the repository root:
+Python 3.11 or newer, from the repository root:
 
 ```sh
 python -m venv .venv
-# Activate the environment for your platform
 pip install -r requirements.txt
 python -m pytest -v
 ```
 
-See [historical simulation instructions](docs/history/README_simulation_phase.md) and individual study READMEs for reproduction commands. Do not overwrite preserved experiment results unintentionally. Simulation and virtual results are not underwater measurements.
+Study runners rewrite their own result directory. Do not point them at another study's files. The output guards refuse those paths. Simulation and virtual-validation numbers are not underwater measurements.
 
-See [project status](PROJECT_STATUS.md), [software readiness audit](SOFTWARE_READINESS_AUDIT.md), and [changelog](CHANGELOG.md).
+See [project status](PROJECT_STATUS.md) and [changelog](CHANGELOG.md).

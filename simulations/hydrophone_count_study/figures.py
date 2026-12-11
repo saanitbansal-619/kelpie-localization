@@ -10,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from simulations.result_paths import study_output
 from simulations.hydrophone_count_study.analysis import (
     COUNTS,
     PRIMARY_SNR_DB,
@@ -21,11 +22,11 @@ from simulations.hydrophone_count_study.analysis import (
 )
 from src.hydrophone_counts import list_count_arrays
 
-STUDY = Path(__file__).resolve().parent
-ARRAYS = STUDY / "figures" / "arrays"
-TDOA = STUDY / "figures" / "tdoa"
-LOCALIZATION = STUDY / "figures" / "localization"
-COMPARISONS = STUDY / "figures" / "comparisons"
+FIGURES = study_output("hydrophone_count_study") / "figures"
+ARRAYS = FIGURES / "arrays"
+TDOA = FIGURES / "tdoa"
+LOCALIZATION = FIGURES / "localization"
+COMPARISONS = FIGURES / "comparisons"
 
 COLORS = {4: "#0072B2", 5: "#E69F00", 6: "#009E73"}
 HYDRO_COLORS = ("#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9")

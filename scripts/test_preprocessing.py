@@ -4,7 +4,7 @@ Run from the project root:
 
     python scripts/test_preprocessing.py
 
-Figures are written under ``plots/``.
+Figures are written under ``results/simulation/tdoa_demo/``.
 """
 
 from __future__ import annotations
@@ -65,7 +65,7 @@ def _plot_channels(
 
 
 def main() -> None:
-    plots_dir = PROJECT_ROOT / "plots"
+    plots_dir = PROJECT_ROOT / "results" / "simulation" / "tdoa_demo"
     plots_dir.mkdir(parents=True, exist_ok=True)
 
     delays_samples = np.array([0.0, 6.0, 13.5, 21.0])
@@ -143,7 +143,7 @@ def main() -> None:
     print(f"  common window       : {window.shape}")
     print("saved figures")
     for name in ("raw_channels.png", "processed_channels.png", "event_window.png", "combined_energy.png"):
-        print(f"  plots/{name}")
+        print(f"  results/simulation/tdoa_demo/{name}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """Professor-facing figures for the completed geometry study.
 
-Reads the existing CSV results and writes only under ``figures/professor/``.
+Reads the existing CSV results and writes only under
+``results/simulation/geometry_study/figures/professor/``.
 It does not rerun the 9000-trial Monte Carlo and does not modify result files.
 
 Waveform and GCC-PHAT panels are recreated from the same representative
@@ -26,6 +27,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from simulations.result_paths import study_output
 from simulations.geometry_study.pipeline import (
     prepare_reference_waveform,
     representative_waveforms,
@@ -33,8 +35,8 @@ from simulations.geometry_study.pipeline import (
 from src.geometry import get_geometry
 
 STUDY = Path(__file__).resolve().parent
-RESULTS = STUDY / "results"
-OUT = STUDY / "figures" / "professor"
+RESULTS = study_output("geometry_study")
+OUT = RESULTS / "figures" / "professor"
 
 ORDER = ("linear", "square_planar", "cross_planar", "tetrahedral", "three_plus_one")
 COLORS = {

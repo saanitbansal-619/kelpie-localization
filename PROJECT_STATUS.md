@@ -1,18 +1,23 @@
 # Project status — 2026-12-10
 
 | Subsystem | Status |
-|---|---|
-| Localization and simulation | Implemented; see recorded studies and software audit |
-| Geometry | 3+1 selected; nominal 250 mm triangle, 400 mm vertical separation |
-| Mechanical frame | Assembly and acceptance checks reported complete by team; no independent verification in repository |
-| Pinger firmware | R4 upload and serial commands reported successful; tracked AVR code is legacy |
-| Pinger hardware | Bench waveform and acoustic validation pending |
+| --- | --- |
+| Localization algorithms | Implemented and covered by the software tests |
+| Simulation research | Complete. Geometry, hydrophone count, noise, waveform, geometry pair, H4 height, and joint geometry studies are recorded |
+| Virtual acquisition | Complete on synthetic `FourChannelRecord` inputs. `physical_measurement` is false |
+| Mechanical frame | V6 CAD imported. Assembly and acceptance checks are reported complete by the team. No measured coordinates or photos are in the repository |
+| Pinger firmware | Active sketch is the Uno R4 Minima source. Upload and serial commands are reported working. Oscilloscope and acoustic checks are not recorded |
+| Pinger electrical bench | Pending. Amplifier, supply, and transducer are unspecified. D8 still needs a hardware pull-down before a driver is attached |
 | Receiving electronics | Physical integration pending |
-| Acquisition | Software and virtual validation present; physical capture pending |
+| Acquisition | Software and mock path present. The MSOX2014A has not been read by this repository |
 | Underwater localization | Not validated |
 
-## Next actions
+## Evidence boundaries
 
-Commit actual V6 CAD and R4 source, measured sensor coordinates and assembly photos. Record oscilloscope frequency, amplitude, burst length and repetition interval; validate driver and receiving chain; capture synchronized channels and test localization. Keep simulated, bench and underwater evidence separate.
+Keep simulation tables, virtual-validation trials, bench captures, and underwater trials in separate directories. Do not label a synthetic result as a measurement.
+
+## Not yet in the repository
+
+Measured hydrophone coordinates, assembly photos, wiring and signal-conditioning notes, bill of materials with costs, oscilloscope captures, synchronized four-channel recordings, and an in-water localization trial.
 
 Historical simulation status: [snapshot](docs/history/PROJECT_STATUS_simulation_phase.md).

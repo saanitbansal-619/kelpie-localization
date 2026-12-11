@@ -1,5 +1,7 @@
 # Hydrophone geometry simulation study
 
+Recorded outputs are in `results/simulation/geometry_study/`. A path written below as `results/<file>` is that directory's `<file>`. A path written as `figures/...` is `results/simulation/geometry_study/figures/...`.
+
 This folder is a **simulation** study. It does not contain hardware measurements.
 
 The question is how four-hydrophone array geometry affects TDOA observability and acoustic source localization. Five geometries are compared under the same source positions, waveform, sample rate, sound speed, SNR levels, preprocessing, GCC-PHAT settings, localization solver, and trial count. The quantity that changes is the hydrophone XYZ coordinates.

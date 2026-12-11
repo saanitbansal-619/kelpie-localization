@@ -102,10 +102,10 @@ def test_result_paths_cannot_overwrite_another_geometry_or_preserved_results() -
     assert tetra != three
     with pytest.raises(RuntimeError):
         assert_safe_output(three, "tetrahedral")
-    preserved = PROJECT_ROOT / "simulations" / "noise_study" / "results" / "noise_experiment_results.csv"
+    preserved = PROJECT_ROOT / "results" / "simulation" / "noise_study" / "noise_experiment_results.csv"
     with pytest.raises(RuntimeError):
         assert_safe_output(preserved, "tetrahedral")
-    waveform = PROJECT_ROOT / "simulations" / "waveform_study" / "results" / "waveform_experiment_results.csv"
+    waveform = PROJECT_ROOT / "results" / "simulation" / "waveform_study" / "waveform_experiment_results.csv"
     with pytest.raises(RuntimeError):
         assert_safe_output(waveform, "three_plus_one")
     with pytest.raises(RuntimeError):

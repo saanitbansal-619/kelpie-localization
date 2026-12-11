@@ -68,8 +68,8 @@ def base_manifest(
         "n_rows": int(n_rows),
         "elapsed_s": round(float(elapsed_s), 3),
         "preserved_original_results": [
-            "simulations/noise_study/results",
-            "simulations/waveform_study/results",
+            "results/simulation/noise_study",
+            "results/simulation/waveform_study",
         ],
     }
     if array.key == "three_plus_one":

@@ -4,9 +4,11 @@ From the project root:
 
     python simulations/geometry_study/run_geometry_study.py
 
-Pass ``--plots-only`` to rebuild figures from ``results/experiment_results.csv``
-without repeating the Monte Carlo loop. Representative waveform figures are
-recomputed either way; that step is a handful of trials.
+Pass ``--plots-only`` to rebuild figures from
+``results/simulation/geometry_study/experiment_results.csv`` without repeating
+the Monte Carlo loop. Representative waveform figures are recomputed either
+way; that step is a handful of trials. Outputs stay under
+``results/simulation/geometry_study/``.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from simulations.result_paths import study_output
 from simulations.geometry_study.analysis import (
     EXPERIMENT_FIELDS,
     STRING_FIELDS,
@@ -70,8 +73,8 @@ from src.tdoa import DEFAULT_SOUND_SPEED_MPS
 
 STUDY_ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = STUDY_ROOT / "configs" / "experiment.json"
-RESULTS_DIR = STUDY_ROOT / "results"
-FIGURES_DIR = STUDY_ROOT / "figures"
+RESULTS_DIR = study_output("geometry_study")
+FIGURES_DIR = RESULTS_DIR / "figures"
 
 
 def load_config() -> dict[str, Any]:

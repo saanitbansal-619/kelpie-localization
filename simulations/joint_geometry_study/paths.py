@@ -4,25 +4,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-OUTPUT_ROOT = PROJECT_ROOT / "results_joint_geometry_optimization"
+from simulations.result_paths import protected_outputs, study_output
 
-PROTECTED_DIRS = (
-    PROJECT_ROOT / "results",
-    PROJECT_ROOT / "results_h4_height_study",
-    PROJECT_ROOT / "simulations" / "noise_study" / "results",
-    PROJECT_ROOT / "simulations" / "noise_study" / "figures",
-    PROJECT_ROOT / "simulations" / "waveform_study" / "results",
-    PROJECT_ROOT / "simulations" / "waveform_study" / "figures",
-    PROJECT_ROOT / "simulations" / "geometry_study" / "results",
-    PROJECT_ROOT / "simulations" / "geometry_study" / "figures",
-    PROJECT_ROOT / "simulations" / "hydrophone_count_study" / "results",
-    PROJECT_ROOT / "simulations" / "hydrophone_count_study" / "figures",
-)
+OUTPUT_ROOT = study_output("joint_geometry_study")
+PROTECTED_DIRS = protected_outputs("joint_geometry_study")
 
 
 def assert_output_path(path: Path) -> Path:
-    """Refuse every existing result directory, including the H4-height study."""
+    """Refuse every other experiment directory."""
     resolved = Path(path).resolve()
     root = OUTPUT_ROOT.resolve()
     if resolved != root and root not in resolved.parents:

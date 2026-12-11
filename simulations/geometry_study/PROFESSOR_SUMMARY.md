@@ -1,6 +1,6 @@
 # Hydrophone Geometry Simulation Study
 
-This document describes a **simulation**. None of the numbers below are hardware measurements.
+This document describes a **simulation**. None of the numbers below are hardware measurements. Tables and figures cited as `results/` or `figures/` are under `results/simulation/geometry_study/`.
 
 ## 1. Objective
 

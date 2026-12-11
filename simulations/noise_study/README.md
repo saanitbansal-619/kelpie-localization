@@ -1,5 +1,7 @@
 # Localization versus SNR
 
+Recorded outputs are in `results/simulation/noise_study/`. A path written below as `results/<file>` is that directory's `<file>`. A path written as `figures/...` is `results/simulation/noise_study/figures/...`.
+
 This folder is a **simulation**. It does not contain hardware measurements, and it does not replace the geometry study or the hydrophone-count study. Those result files are left as they are.
 
 The question is how 3D localization error and success rate change as additive hydrophone noise gets stronger. The array, sources, waveform, sample rate, sound speed, preprocessing, GCC-PHAT settings, and solver stay fixed. The quantity that changes is the noise power.

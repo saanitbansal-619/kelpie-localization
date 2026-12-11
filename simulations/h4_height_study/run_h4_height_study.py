@@ -4,7 +4,7 @@ From the project root:
 
     python simulations/h4_height_study/run_h4_height_study.py
 
-Writes only ``results_h4_height_study/``. Existing result folders are not
+Writes only ``results/simulation/h4_height_study/``. Existing result folders are not
 opened for writing. The tetrahedral array is not part of this study.
 """
 
@@ -365,8 +365,6 @@ def _write_products(
     wave_summary = height_summaries(wave_rows)
     write_table(output_path("change_1_noise", "summaries", "h4_height_change1_summary.csv"), SUMMARY_FIELDS, noise_summary)
     write_table(output_path("change_2_waveform", "summaries", "h4_height_change2_summary.csv"), WAVE_SUMMARY_FIELDS, wave_summary)
-    write_table(output_path("final_summary", "tables", "h4_height_change1_summary.csv"), SUMMARY_FIELDS, noise_summary)
-    write_table(output_path("final_summary", "tables", "h4_height_change2_summary.csv"), WAVE_SUMMARY_FIELDS, wave_summary)
 
     noise_directions = directional_table(noise_rows, "change_1")
     wave_directions = directional_table(wave_rows, "change_2")
@@ -374,7 +372,6 @@ def _write_products(
     write_table(output_path("change_1_noise", "directional", "directional_performance_by_height.csv"), DIRECTION_FIELDS, noise_directions)
     write_table(output_path("change_2_waveform", "directional", "directional_performance_by_height.csv"), DIRECTION_FIELDS, wave_directions)
     write_table(output_path("directional_comparison", "tables", "directional_performance_by_height.csv"), DIRECTION_FIELDS, directional)
-    write_table(output_path("final_summary", "tables", "directional_performance_by_height.csv"), DIRECTION_FIELDS, directional)
 
     noise_counts = source_direction_counts(noise_rows)
     wave_counts = source_direction_counts(wave_rows)
@@ -390,21 +387,16 @@ def _write_products(
     rankings = []
     rankings.extend(_scope_rankings(noise_rows, noise_directions, noise_counts, "change_1", False))
     rankings.extend(_scope_rankings(wave_rows, wave_directions, wave_counts, "change_2", True))
-    write_table(output_path("final_summary", "tables", "overall_height_ranking.csv"), RANK_FIELDS, rankings)
     write_table(output_path("height_comparison", "tables", "overall_height_ranking.csv"), RANK_FIELDS, rankings)
 
     best = best_direction_rows(noise_directions, "change_1") + best_direction_rows(wave_directions, "change_2")
-    write_table(output_path("final_summary", "tables", "best_height_by_direction.csv"), BEST_FIELDS, best)
     write_table(output_path("directional_comparison", "tables", "best_height_by_direction.csv"), BEST_FIELDS, best)
 
     pairs = positive_negative_rows(noise_pooled, "change_1") + positive_negative_rows(wave_pooled, "change_2")
-    write_table(output_path("final_summary", "tables", "positive_vs_negative_height.csv"), PAIR_FIELDS, pairs)
     write_table(output_path("height_comparison", "tables", "positive_vs_negative_height.csv"), PAIR_FIELDS, pairs)
 
     _write_height_plots(noise_pooled, "Change #1", output_path("change_1_noise", "plots"), include_tdoa=False)
     _write_height_plots(wave_pooled, "Change #2", output_path("change_2_waveform", "plots"), include_tdoa=True)
-    _write_height_plots(noise_pooled, "Change #1", output_path("height_comparison", "plots"), include_tdoa=False)
-    _write_height_plots(wave_pooled, "Change #2", output_path("height_comparison", "plots"), include_tdoa=True)
     _write_heatmaps(noise_summary, noise_directions, "change1", "Change #1", include_tdoa=False)
     _write_heatmaps(wave_summary, wave_directions, "change2", "Change #2", include_tdoa=True)
     _write_direction_plots(noise_directions, "change1", "Change #1")
@@ -693,7 +685,7 @@ def _write_manifest(
         "apply_attenuation": bool(wave_config["apply_attenuation"]),
         "source_position_dataset": {
             "change_1": "generate_source_positions with the Change #1 seed, range, and elevation",
-            "change_2": "first N rows of simulations/geometry_study/results/source_positions.csv",
+            "change_2": "first N rows of results/simulation/geometry_study/source_positions.csv",
         },
         "change_1_direction_counts": noise_counts,
         "change_2_direction_counts": wave_counts,
@@ -711,10 +703,6 @@ def _write_manifest(
     path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     output_path("change_1_noise", "run_manifest.json").write_text(
         json.dumps({key: manifest[key] for key in manifest if key != "change_2_direction_counts"}, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    output_path("change_2_waveform", "run_manifest.json").write_text(
-        json.dumps(manifest, indent=2) + "\n",
         encoding="utf-8",
     )
 

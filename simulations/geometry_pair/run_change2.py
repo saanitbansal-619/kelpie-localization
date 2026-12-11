@@ -7,7 +7,7 @@ From the project root:
 
 The solver receives GCC-PHAT delays, not geometric travel times. Output goes
 to ``results/<geometry>/change_2_waveform/``. The original files in
-``simulations/waveform_study/results/`` are not modified.
+``results/simulation/waveform_study/`` is not modified.
 """
 
 from __future__ import annotations

@@ -1,8 +1,8 @@
 # H4 height study
 
-This study moves only H4 on the existing 3+1 array. H1, H2, and H3 stay at the catalog coordinates. Nothing is written into `results/`, `simulations/noise_study/`, or `simulations/waveform_study/`.
+This study moves only H4 on the existing 3+1 array. H1, H2, and H3 stay at the catalog coordinates. Nothing is written into the other experiment directories.
 
-Output root: `results_h4_height_study/`.
+Output root: `results/simulation/h4_height_study/`.
 
 ## Geometry
 

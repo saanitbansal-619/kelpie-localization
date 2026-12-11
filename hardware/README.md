@@ -1,5 +1,12 @@
-# Physical prototype
+# Hardware
 
-Current design: V6 ABS structural parts and TPU inserts/clips. The team reports completed mechanical assembly. V6 CAD archive supplied separately; binary files have not yet been transferred into this repository. Historical V2 CAD is in [archive](../archive/cad_v2/). The tracked [pinger firmware](../arduino_pinger/) targets AVR, not the current Uno R4. Do not use legacy wiring or CAD as the as-built specification.
+| Item | Location | State |
+| --- | --- | --- |
+| V6 mechanical CAD and print files | [mechanical](mechanical/documentation/README.md) | Supplied exports imported. ABS and TPU are separated. Assembly STEP is not a print |
+| V2 frame | [archive/cad_v2](../archive/cad_v2/) | Historical. Not the as-built design |
+| Pinger firmware | [pinger](pinger/documentation/README.md) | Active sketch is Uno R4 Minima. Serial bring-up reported. Scope and acoustic checks not recorded |
+| Uno R3 firmware | [archive/firmware_uno_r3](../archive/firmware_uno_r3/) | Historical AVR sketch |
+| Acquisition software | [acquisition](../acquisition/) | Mock and VISA reader. No scope session is stored |
+| Signal conditioning and wiring | — | Not yet documented in this repository |
 
-Record actual sensor coordinates, photos, BOM, wiring and measured bench results here as available. Nominal geometry is not a measurement.
+Nominal sensor positions are design targets. They are not measured coordinates of the assembled frame. Do not copy V2 dimensions or the AVR timer table into the as-built description.

@@ -4,9 +4,8 @@ From the project root:
 
     python simulations/noise_study/run_noise_experiment.py
 
-Writes ``results/noise_experiment_results.csv``,
-``results/noise_experiment_summary.csv``, and the figures under ``figures/``.
-Existing geometry-study and hydrophone-count results are not modified.
+Writes ``results/simulation/noise_study/``. Existing geometry-study and
+hydrophone-count results are not modified.
 
 ``--plots-only`` rebuilds the figures from the saved trial CSV.
 ``--seed`` and ``--trials`` override the values in ``configs/experiment.json``.
@@ -29,6 +28,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from simulations.result_paths import study_output
 from simulations.geometry_study.pipeline import prepare_reference_waveform
 from simulations.noise_study.analysis import (
     BOOL_FIELDS,
@@ -50,8 +50,8 @@ from src.tdoa import DEFAULT_SOUND_SPEED_MPS
 
 STUDY_ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = STUDY_ROOT / "configs" / "experiment.json"
-RESULTS_DIR = STUDY_ROOT / "results"
-FIGURES_DIR = STUDY_ROOT / "figures"
+RESULTS_DIR = study_output("noise_study")
+FIGURES_DIR = RESULTS_DIR / "figures"
 RESULTS_CSV = RESULTS_DIR / "noise_experiment_results.csv"
 SUMMARY_CSV = RESULTS_DIR / "noise_experiment_summary.csv"
 

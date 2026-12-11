@@ -53,11 +53,11 @@ def test_stated_coordinates_are_the_requested_array() -> None:
 
 def test_output_guard_refuses_historical_results() -> None:
     with pytest.raises(RuntimeError):
-        assert_output_path(STUDY_ROOT / "results" / "virtual_trials.csv")
+        assert_output_path(STUDY_ROOT / "results" / "simulation" / "geometry_pair" / "virtual_trials.csv")
     with pytest.raises(RuntimeError):
-        assert_output_path(STUDY_ROOT / "results_h4_height_study" / "summary.md")
+        assert_output_path(STUDY_ROOT / "results" / "simulation" / "h4_height_study" / "summary.md")
     with pytest.raises(RuntimeError):
-        assert_output_path(STUDY_ROOT / "results_joint_geometry_optimization" / "summary.md")
+        assert_output_path(STUDY_ROOT / "results" / "simulation" / "joint_geometry_study" / "summary.md")
 
 
 def test_single_correlation_peak_agrees_with_its_envelope() -> None:

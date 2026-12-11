@@ -1,7 +1,7 @@
 """Output locations for the tetrahedral versus 3+1 comparison.
 
-Existing Change #1 and Change #2 result files stay in their original
-folders. This package never writes there.
+This package writes only under ``results/simulation/geometry_pair/``.
+Earlier study outputs stay in their own result directories.
 """
 
 from __future__ import annotations
@@ -9,27 +9,19 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-RESULTS_ROOT = PROJECT_ROOT / "results"
+from simulations.result_paths import protected_outputs, study_output
+
+RESULTS_ROOT = study_output("geometry_pair")
 COMPARISON_DIR = RESULTS_ROOT / "geometry_comparison"
 
 GEOMETRIES = ("tetrahedral", "three_plus_one")
 CHANGES = ("change_1_noise", "change_2_waveform")
 
-LEGACY_RESULT_DIRS = (
-    PROJECT_ROOT / "simulations" / "noise_study" / "results",
-    PROJECT_ROOT / "simulations" / "noise_study" / "figures",
-    PROJECT_ROOT / "simulations" / "waveform_study" / "results",
-    PROJECT_ROOT / "simulations" / "waveform_study" / "figures",
-    PROJECT_ROOT / "simulations" / "geometry_study" / "results",
-    PROJECT_ROOT / "simulations" / "geometry_study" / "figures",
-    PROJECT_ROOT / "simulations" / "hydrophone_count_study" / "results",
-    PROJECT_ROOT / "simulations" / "hydrophone_count_study" / "figures",
-)
+LEGACY_RESULT_DIRS = protected_outputs("geometry_pair")
 
 
 def result_dir(geometry: str, change: str) -> Path:
-    """Return ``results/<geometry>/<change>`` after rejecting unsafe paths."""
+    """Return ``results/simulation/geometry_pair/<geometry>/<change>``."""
     if geometry not in GEOMETRIES:
         raise ValueError(f"geometry must be one of {GEOMETRIES}")
     if change not in CHANGES:
@@ -39,7 +31,7 @@ def result_dir(geometry: str, change: str) -> Path:
 
 
 def assert_safe_output(path: Path, geometry: str) -> Path:
-    """Refuse another geometry's folder and every preserved result folder."""
+    """Refuse another geometry's folder and every other experiment directory."""
     if geometry not in GEOMETRIES:
         raise ValueError(f"geometry must be one of {GEOMETRIES}")
     resolved = Path(path).resolve()

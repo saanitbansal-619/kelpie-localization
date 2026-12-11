@@ -1,27 +1,13 @@
-"""Output guard. This study writes only under its own results folder."""
+"""Output guard. This study writes only under ``results/virtual_validation/``."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-OUTPUT_ROOT = PROJECT_ROOT / "results_scope_validation"
+from simulations.result_paths import PROJECT_ROOT, protected_outputs, study_output
 
-PROTECTED_DIRS = (
-    PROJECT_ROOT / "results",
-    PROJECT_ROOT / "results_h4_height_study",
-    PROJECT_ROOT / "results_joint_geometry_optimization",
-    PROJECT_ROOT / "simulations" / "noise_study" / "results",
-    PROJECT_ROOT / "simulations" / "noise_study" / "figures",
-    PROJECT_ROOT / "simulations" / "waveform_study" / "results",
-    PROJECT_ROOT / "simulations" / "waveform_study" / "figures",
-    PROJECT_ROOT / "simulations" / "geometry_study" / "results",
-    PROJECT_ROOT / "simulations" / "geometry_study" / "figures",
-    PROJECT_ROOT / "simulations" / "hydrophone_count_study" / "results",
-    PROJECT_ROOT / "simulations" / "hydrophone_count_study" / "figures",
-    PROJECT_ROOT / "simulations" / "h4_height_study",
-    PROJECT_ROOT / "simulations" / "joint_geometry_study",
-)
+OUTPUT_ROOT = study_output("virtual_validation")
+PROTECTED_DIRS = protected_outputs("virtual_validation")
 
 
 def assert_output_path(path: Path) -> Path:

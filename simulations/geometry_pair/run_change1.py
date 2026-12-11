@@ -6,7 +6,7 @@ From the project root:
     python simulations/geometry_pair/run_change1.py --geometry three_plus_one
 
 Writes ``results/<geometry>/change_1_noise/``. The original files in
-``simulations/noise_study/results/`` are not modified.
+``results/simulation/noise_study/`` is not modified.
 """
 
 from __future__ import annotations

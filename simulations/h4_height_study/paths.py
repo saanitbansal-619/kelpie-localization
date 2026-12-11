@@ -1,27 +1,17 @@
-"""Output guard. This study writes only under ``results_h4_height_study/``."""
+"""Output guard. This study writes only under ``results/simulation/h4_height_study/``."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-OUTPUT_ROOT = PROJECT_ROOT / "results_h4_height_study"
+from simulations.result_paths import protected_outputs, study_output
 
-PROTECTED_DIRS = (
-    PROJECT_ROOT / "results",
-    PROJECT_ROOT / "simulations" / "noise_study" / "results",
-    PROJECT_ROOT / "simulations" / "noise_study" / "figures",
-    PROJECT_ROOT / "simulations" / "waveform_study" / "results",
-    PROJECT_ROOT / "simulations" / "waveform_study" / "figures",
-    PROJECT_ROOT / "simulations" / "geometry_study" / "results",
-    PROJECT_ROOT / "simulations" / "geometry_study" / "figures",
-    PROJECT_ROOT / "simulations" / "hydrophone_count_study" / "results",
-    PROJECT_ROOT / "simulations" / "hydrophone_count_study" / "figures",
-)
+OUTPUT_ROOT = study_output("h4_height_study")
+PROTECTED_DIRS = protected_outputs("h4_height_study")
 
 
 def assert_output_path(path: Path) -> Path:
-    """Refuse every existing result directory, including ``results/``."""
+    """Refuse every other experiment directory."""
     resolved = Path(path).resolve()
     root = OUTPUT_ROOT.resolve()
     if resolved != root and root not in resolved.parents:

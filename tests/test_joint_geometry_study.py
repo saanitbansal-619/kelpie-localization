@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -21,6 +23,8 @@ from simulations.joint_geometry_study.geometry import (
 )
 from simulations.joint_geometry_study.paths import OUTPUT_ROOT, assert_output_path
 from simulations.joint_geometry_study.ranking import rank_layouts
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_nine_layouts_and_control_match_previous_plus_30cm() -> None:
@@ -58,9 +62,9 @@ def test_scaling_keeps_centroid_shape_and_h4_height() -> None:
 
 def test_output_guard_rejects_previous_result_folders(tmp_path) -> None:
     with pytest.raises(RuntimeError):
-        assert_output_path(OUTPUT_ROOT.parent / "results" / "joint_geometry_optimization" / "x.csv")
+        assert_output_path(PROJECT_ROOT / "results" / "simulation" / "geometry_pair" / "x.csv")
     with pytest.raises(RuntimeError):
-        assert_output_path(OUTPUT_ROOT.parent / "results_h4_height_study" / "x.csv")
+        assert_output_path(PROJECT_ROOT / "results" / "simulation" / "h4_height_study" / "x.csv")
     allowed = assert_output_path(OUTPUT_ROOT / "summaries" / "geometry_comparison_summary.csv")
     assert allowed.name == "geometry_comparison_summary.csv"
 

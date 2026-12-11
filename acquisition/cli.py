@@ -112,3 +112,7 @@ def _write_outputs(record, npz_path: str, csv_path: str | None) -> None:
     save_npz(npz_path, record)
     if csv_path:
         save_csv(csv_path, record)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

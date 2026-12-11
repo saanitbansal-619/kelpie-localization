@@ -1,6 +1,6 @@
 # Effect of Hydrophone Count on Underwater Acoustic Localization
 
-This document reports a **simulation**. It is not a hardware measurement.
+This document reports a **simulation**. It is not a hardware measurement. Tables and figures cited as `results/` or `figures/` are under `results/simulation/hydrophone_count_study/`.
 
 The geometry study under `simulations/geometry_study/` was not rerun and its result files were not modified.
 
@@ -12,7 +12,7 @@ Would using five or six hydrophones instead of four improve localization?
 
 Sensor count is the primary variable. The following were held the same for 4, 5, and 6 hydrophones:
 
-- the geometry study's 300 source positions, read from `simulations/geometry_study/results/source_positions.csv`
+- the geometry study's 300 source positions, read from `results/simulation/geometry_study/source_positions.csv`
 - six SNR levels: 40, 30, 20, 10, 5, and 0 dB
 - the existing chirp waveform
 - sample rate 256 000 Hz

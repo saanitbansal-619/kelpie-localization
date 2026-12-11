@@ -4,7 +4,7 @@ Run from the project root:
 
     python scripts/run_tdoa_demo.py
 
-Figures are written under ``plots/``.
+Figures are written under ``results/simulation/tdoa_demo/``.
 """
 
 from __future__ import annotations
@@ -97,7 +97,7 @@ def _plot_gcc_phat(
 
 
 def main() -> None:
-    plots_dir = PROJECT_ROOT / "plots"
+    plots_dir = PROJECT_ROOT / "results" / "simulation" / "tdoa_demo"
     plots_dir.mkdir(parents=True, exist_ok=True)
 
     fs = 256_000.0
@@ -165,7 +165,7 @@ def main() -> None:
     _print_table(true_us, estimated_us)
     print(f"maximum absolute TDOA error         : {float(np.max(abs_error_us)):.2f} us")
     print("saved figure")
-    print("  plots/tdoa_gcc_phat.png")
+    print("  results/simulation/tdoa_demo/tdoa_gcc_phat.png")
 
 
 if __name__ == "__main__":

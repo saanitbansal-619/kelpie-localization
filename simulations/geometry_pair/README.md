@@ -4,10 +4,10 @@ This folder runs the existing Change #1 noise study and the existing Change #2 w
 
 The original result files stay where they are:
 
-* `simulations/noise_study/results/`
-* `simulations/waveform_study/results/`
+* `results/simulation/noise_study/`
+* `results/simulation/waveform_study/`
 
-New runs are written under `results/tetrahedral/`, `results/three_plus_one/`, and `results/geometry_comparison/`.
+New runs are written under `results/simulation/geometry_pair/tetrahedral/`, `results/simulation/geometry_pair/three_plus_one/`, and `results/simulation/geometry_pair/geometry_comparison/`.
 
 ## Coordinates
 
@@ -37,7 +37,7 @@ Tetrahedron, edge 0.25 m:
 
 * Four hydrophones and a 0.25 m maximum baseline
 * Change #1: 100 sources from `generate_source_positions`, seed 20261004, range 2–8 m, elevation -50° to 50°
-* Change #2: the first 100 rows of `simulations/geometry_study/results/source_positions.csv` (first 25 for the carrier comparison)
+* Change #2: the first 100 rows of `results/simulation/geometry_study/source_positions.csv` (first 25 for the carrier comparison)
 * The same noise seed per trial, `20261004 + trial_index`, independent of geometry and SNR
 * The same chirp or 40 kHz, 4 ms pulse, 256 kHz sample rate, 1480 m/s, preprocessing, GCC-PHAT, and solver
 
@@ -87,6 +87,6 @@ Noise-free, the waveform TDOA error matches between the arrays: mean absolute er
 
 Rejected solves: tetrahedron 122, 3+1 145, all `no_bounded_solution`. Accepted errors above 20 m: 19 and 7. Largest accepted errors: 199 m and 163 m.
 
-Directions are relative to the array center. A label is cardinal only when one axis is at least 1.5 times the next. The source elevation stops at ±50°, so almost no source is axis-dominant in Z. ABOVE and BELOW therefore do not have enough trials to rank. Bins with at least five sources are in `results/geometry_comparison/plots/directional_localization_error.png`. On Change #1, RIGHT favors the tetrahedron's median (0.90 m versus 1.56 m, 11 sources). FRONT and LEFT favor 3+1 by a smaller margin, and BACK is within 10%. On Change #2 the medians are close on RIGHT, and 3+1's median is lower on FRONT, BACK, and LEFT, with lower success in those bins.
+Directions are relative to the array center. A label is cardinal only when one axis is at least 1.5 times the next. The source elevation stops at ±50°, so almost no source is axis-dominant in Z. ABOVE and BELOW therefore do not have enough trials to rank. Bins with at least five sources are in `results/simulation/geometry_pair/geometry_comparison/plots/directional_localization_error.png`. On Change #1, RIGHT favors the tetrahedron's median (0.90 m versus 1.56 m, 11 sources). FRONT and LEFT favor 3+1 by a smaller margin, and BACK is within 10%. On Change #2 the medians are close on RIGHT, and 3+1's median is lower on FRONT, BACK, and LEFT, with lower success in those bins.
 
 The 25/30/35/40 kHz check is stored with each geometry. It is not used as a winner between arrays.

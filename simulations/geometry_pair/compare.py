@@ -17,6 +17,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from simulations.result_paths import study_output
 from simulations.geometry_pair.directions import CARDINALS, DIRECTION_FIELDS
 from simulations.geometry_pair.figures import save_comparison_figures
 from simulations.geometry_pair.paths import COMPARISON_DIR, GEOMETRIES, result_dir
@@ -152,10 +153,10 @@ def _xyz(rows: list[dict[str, Any]]) -> np.ndarray:
 def _confirm_preserved_tetrahedral(change1: list[dict[str, Any]], change2: list[dict[str, Any]]) -> None:
     """The new tetrahedral run must reproduce the original result tables."""
     legacy_noise = read_noise_csv(
-        PROJECT_ROOT / "simulations" / "noise_study" / "results" / "noise_experiment_summary.csv"
+        study_output("noise_study") / "noise_experiment_summary.csv"
     )
     legacy_wave = read_waveform_csv(
-        PROJECT_ROOT / "simulations" / "waveform_study" / "results" / "waveform_experiment_summary.csv"
+        study_output("waveform_study") / "waveform_experiment_summary.csv"
     )
     fresh_noise = [row for row in change1 if row["geometry"] == "tetrahedral"]
     fresh_wave = [row for row in change2 if row["geometry"] == "tetrahedral"]
