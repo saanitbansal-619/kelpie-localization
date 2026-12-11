@@ -31,7 +31,7 @@ Assembled V6 hydrophone frame. The photograph shows the built array. It is not a
 | [simulations](simulations/) | Study runners. They read and write the result directories below |
 | [results/simulation](results/simulation/) | Recorded simulation outputs, one directory per study |
 | [results/virtual_validation](results/virtual_validation/) | Synthetic acquisition-to-localization run |
-| [hardware](hardware/) | V6 mechanical files and the active R4 pinger |
+| [hardware](hardware/) | V6 mechanical files, the active R4 pinger, and the [bill of materials](hardware/bom/README.md) |
 | [data](data/) | Synthetic captures and processed demo tables |
 | [tests](tests/) | Software regression tests |
 | [archive](archive/) | V2 CAD and the Uno R3 pinger |

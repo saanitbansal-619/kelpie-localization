@@ -8,5 +8,6 @@
 | Uno R3 firmware | [archive/firmware_uno_r3](../archive/firmware_uno_r3/) | Historical AVR sketch |
 | Acquisition software | [acquisition](../acquisition/) | Mock and VISA reader. No scope session is stored |
 | Signal conditioning and wiring | — | Not yet documented in this repository |
+| Bill of materials | [bom](bom/README.md) | Structured BOM from the cost spreadsheet. Listed order costs $753.97. Actual expenditure not verified |
 
 Nominal sensor positions are design targets. They are not measured coordinates of the assembled frame. Do not copy V2 dimensions or the AVR timer table into the as-built description.
