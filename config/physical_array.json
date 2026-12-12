@@ -1,0 +1,39 @@
+{
+  "coordinate_convention": "Upper triangle centroid at origin, +z upward; H1 on +x; H4 below centroid. Nominal only.",
+  "channel_mapping": [
+    "H1",
+    "H2",
+    "H3",
+    "H4"
+  ],
+  "coordinates_m": [
+    [
+      0.14433756729740646,
+      0,
+      0
+    ],
+    [
+      -0.07216878364870323,
+      0.125,
+      0
+    ],
+    [
+      -0.07216878364870323,
+      -0.125,
+      0
+    ],
+    [
+      0,
+      0,
+      -0.4
+    ]
+  ],
+  "geometry_verified": false,
+  "calibration_verified": false,
+  "relative_offsets_s": [
+    0,
+    0,
+    0,
+    0
+  ]
+}
