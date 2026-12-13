@@ -1,6 +1,6 @@
 """Offline tests for acquisition records fed to the existing localizer.
 
-No VISA resource is opened. The acoustic cases are synthetic.
+No physical instrument is connected. The acoustic cases are synthetic.
 """
 
 from __future__ import annotations
