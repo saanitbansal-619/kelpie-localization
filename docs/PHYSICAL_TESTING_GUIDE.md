@@ -1,5 +1,5 @@
 # Physical validation protocol (draft)
-Use the physical-validation branch. Run from repository root. Install numpy, scipy, matplotlib, pytest and pyvisa (plus a supported VISA backend for instrument access). Run python -m pytest before experiments. Tests are not evidence of physical operation.
+Use the physical-validation branch. Run from repository root. Install numpy, scipy, matplotlib, pytest. Run python -m pytest before experiments. Tests are not evidence of physical operation.
 
 ## Single receiver
 CH1 is a suitable probe on Arduino D9, ground on common logic ground; CH2 is the conditioner output. Never attach a grounded probe clip to the switched MOSFET node. Keep hydrophone connectors dry. Do not immerse an unverified transmitter.
@@ -11,7 +11,7 @@ Baseline duration is measured from first recorded sample, not trigger. Must be q
 Review fitted slope against 1/c and residuals; use independent held-out distances. Supply reviewed latency in microseconds via --latency-us. Detector delay varies with amplitude and waveform. No automatic proof of acoustic propagation or clipping.
 
 ## Four receivers
-CH1..4 correspond to H1..4 conditioner outputs. No transmitter reference on these four inputs. Measure sensing coordinates, confirm channel mapping and update config/physical_array.json. H4 is below upper triangle. Use existing acquisition CLI discover/identify/capture per acquisition/README.md. Confirm simultaneous sampling and waveform scaling against scope screen. Use a quiet pretrigger baseline before earliest arrival.
+CH1..4 correspond to H1..4 conditioner outputs. No transmitter reference on these four inputs. Measure sensing coordinates, confirm channel mapping and update config/physical_array.json. H4 is below upper triangle. Export all four waveforms from one stopped acquisition to USB; see acquisition/README.md. Confirm simultaneous sampling and waveform scaling against scope screen. Use a quiet pretrigger baseline before earliest arrival.
     python -m scripts.localize_capture capture.npz --baseline-us 500 --speed 1480 --output trial.json
 Use 343 for air. Inspect candidate/rejected status. Narrowband cycle ambiguity and multipath can invalidate estimates even with small residual.
 For calibration collect known positions and raw TDOAs in JSON positions_m (N x 3), tdoas_s (N x 4).
