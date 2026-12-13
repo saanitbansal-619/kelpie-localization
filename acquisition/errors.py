@@ -10,7 +10,7 @@ class ScopeTimeoutError(ScopeError):
 
 
 class ScopeIOError(ScopeError):
-    """VISA or transport failure other than a timeout."""
+    """Transport failure other than a timeout."""
 
 
 class ScopeIdentityError(ScopeError):
