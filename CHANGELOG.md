@@ -47,9 +47,9 @@
 
 ### Added
 
-* `acquisition/`: PyVISA capture for a Keysight MSOX2014A, one `:DIGitize` of CH1..CH4, BYTE waveform scaling from publication 9018-06893, an in-memory mock, and `python -m acquisition.cli`
+* `acquisition/`: synthetic four-channel protocol model, waveform scaling and mock regression path.
 * `tests/test_msox_acquisition.py` and `acquisition/HARDWARE_VALIDATION.md`
-* `pyvisa` in `requirements.txt`. The mock path does not open a VISA resource
+* Physical acquisition uses manual USB waveform export.
 
 ### Preserved
 
