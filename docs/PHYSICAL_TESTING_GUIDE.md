@@ -22,7 +22,7 @@ Review residuals and independent trials before copying offsets into config and m
 Keep raw captures, actual source coordinates, medium, temperature, scope settings, calibration and processing outputs. For distance reporting create JSON list of trial outputs with actual_distance_m added, retaining failures. Never mix physical and synthetic records.
     python -m scripts.report_trials manifest.json --kind physical --output results/bench/session01
 Report scored fraction, MAE, RMSE and PNG/PDF distance plot. Candidate status is not verification. Proposed acceptance: propagation slope consistent with sound speed within measured uncertainty, repeated held-out distances, synchronized four-channel recordings, and comparison of estimated vs measured XYZ. Set numerical tolerances with supervisor before testing.
-Limitations: initial scripts, clipping metrics standalone, native export layout not yet verified, no automatic evidence index or full XYZ plots yet. Physical acquisition and regression execution not verified at authoring.
+Limitations: initial scripts, clipping requires independent rail checks, native export layout not yet verified, no automatic evidence index yet. Physical acquisition and regression execution not verified at authoring.
 
 ## Manual CSV conversion
 Inspect the original header and units first. Example only (replace labels with exact exported labels):
@@ -30,3 +30,17 @@ Inspect the original header and units first. Example only (replace labels with e
     python -m scripts.convert_scope_csv raw.csv --time-column Time --channels CH1 CH2 --output converted.csv
 
 For four channels list CH1 CH2 CH3 CH4 in physical mapping order. Defaults assume seconds and volts; use --time-scale 0.000001 for microseconds or --voltage-scale 0.001 for millivolts only when the original units warrant it. Converter accepts a shared numeric time column, rejects malformed or nonuniform samples, and does not overwrite files. Separate-channel exports or other layouts require inspection before use. Preserve originals.
+
+## Final lab-day schedule (proposed, air first)
+- 12:00–12:30: reproduce wiring, confirm burst timing, export one CSV and inspect its header, units and sample interval.
+- 12:30–13:30: single receiver, isolated bursts at 5, 10, 15, 20 and 30 cm, three repeats where feasible; paired powered-off controls. Record temperature and actual tip separation. Start with 1 ms bursts if detectable; increase duration if needed. Use single acquisition, not averaging, for arrival timing.
+- 13:30–14:15: connect four receivers, label channels, measure sensing coordinates in a consistent frame. If frame is inverted, transform both source and sensor coordinates consistently.
+- 14:15–15:45: capture known source positions, including different elevations and azimuths. Reserve independent positions for evaluation, not calibration. Save failures too.
+- 15:45–16:30: troubleshoot ambiguous arrivals, low signal and reflections; repeat critical captures.
+- 16:30–17:00: verify raw files open, record settings and photograph setup; back up evidence before leaving.
+Use 343 m/s as an approximate air speed, not the water default. Keep connectors dry and do not immerse equipment without confirming suitability. If acoustic propagation cannot be distinguished from interference, report that limitation rather than claim localization.
+
+## XYZ reporting
+Add independently measured actual_position_m (three coordinates in the same frame as position_m) to each trial JSON and combine into a list, retaining failed/rejected records.
+    python -m scripts.report_xyz manifest.json --kind physical --output results/bench/xyz01
+Signal quality diagnostics are advisory: 6 dB is a provisional windowed SNR warning, not a validated acceptance threshold. Clipping remains unchecked without known rails. A candidate or small residual alone does not prove acoustic localization.
