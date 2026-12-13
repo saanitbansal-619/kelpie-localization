@@ -24,6 +24,7 @@ def main():
     a=p.parse_args()
     data=np.genfromtxt(a.csv,delimiter=",",names=True)
     result=fit(data["distance_m"],data["delay_s"],a.speed)
+    a.output.parent.mkdir(parents=True,exist_ok=True)
     with a.output.open("x") as f: json.dump(result,f,indent=2,allow_nan=False)
     print(json.dumps(result,indent=2))
 if __name__=="__main__":
