@@ -32,3 +32,27 @@ def test_quality_rails():
 def test_failed_trials_retained():
     rows,stats=summarize([{"status":"candidate","actual_distance_m":1,"distance_m":1.1},{"status":"failed"}])
     assert len(rows)==2 and stats["scored_fraction"]==.5
+
+def test_manual_csv_conversion(tmp_path):
+    from scripts.convert_scope_csv import convert
+    from scripts.bench_tof import load_capture
+    source=tmp_path/"raw.csv"
+    source.write_text("Instrument metadata\nTime,Channel 1,Channel 2\n"+"\n".join(f"{i},5,2" for i in range(200)))
+    output=tmp_path/"converted.csv"
+    convert(source,output,"Time",["Channel 1","Channel 2"],1e-6,1e-3)
+    t,x,fs=load_capture(output,2)
+    assert np.isclose(fs,1e6) and np.allclose(x[1],.002)
+
+def test_manual_csv_rejects_wrong_header(tmp_path):
+    import pytest
+    from scripts.convert_scope_csv import convert
+    source=tmp_path/"raw.csv"
+    source.write_text("Time,A,B\n0,1,2\n")
+    with pytest.raises(ValueError):
+        convert(source,tmp_path/"out.csv","Time",["A","C"])
+
+def test_arrival_rejects_silence():
+    import pytest
+    from scripts.bench_tof import arrival
+    with pytest.raises(ValueError):
+        arrival(np.zeros(2000),1e6,500)
