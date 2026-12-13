@@ -10,6 +10,10 @@ from src.tdoa import estimate_tdoas
 from src.localization import localize_from_tdoa, direction_angles_deg
 
 def analyze(t,x,fs,cfg,baseline,speed):
+    if not np.isfinite(speed) or speed <= 0 or x.shape != (4, len(t)):
+        raise ValueError("Invalid speed or channel count")
+    if cfg.get("channel_mapping") != ["H1", "H2", "H3", "H4"]:
+        raise ValueError("Expected CH1..CH4 mapped to H1..H4")
     h=np.asarray(cfg["coordinates_m"],float)
     offsets=np.asarray(cfg["relative_offsets_s"],float)
     if h.shape!=(4,3) or offsets.shape!=(4,) or not np.isfinite(h).all() or not np.isfinite(offsets).all() or offsets[0]!=0:
@@ -21,7 +25,14 @@ def analyze(t,x,fs,cfg,baseline,speed):
     # Shared window; keep relative sample timing intact.
     start=max(0,min(arrivals)-round(fs*.0005))
     stop=min(len(t),max(arrivals)+round(fs*.012))
-    y=preprocess_multichannel(x[:,start:stop],fs,30000,50000)
+    # Limit FFT memory while preserving the 40 kHz band and common timing.
+    from scipy.signal import resample_poly
+    factor=max(1,int(fs//500000))
+    window=x[:,start:stop]
+    if factor>1:
+        window=resample_poly(window,1,factor,axis=1)
+        fs=fs/factor
+    y=preprocess_multichannel(window,fs,30000,50000)
     delays,diag=estimate_tdoas(y,fs,max_taus=bounds+np.abs(offsets),interpolation=8)
     corrected=delays-offsets
     flags=[]
@@ -35,6 +46,9 @@ def analyze(t,x,fs,cfg,baseline,speed):
             flags.append(f"CH{i+1}: boundary peak")
     if np.any(np.abs(corrected)>bounds+1/fs):
         flags.append("Physically impossible delay")
+    pair_bounds=np.linalg.norm(h[:,None,:]-h[None,:,:],axis=2)/speed
+    if np.any(np.abs(corrected[:,None]-corrected[None,:])>pair_bounds+1/fs):
+        flags.append("Physically impossible pairwise delay")
     out=dict(tdoas_s=delays.tolist(),corrected_tdoas_s=corrected.tolist(),
              geometry_verified=cfg["geometry_verified"],calibration_verified=cfg["calibration_verified"],
              sound_speed_mps=speed,flags=flags,position_m=None,status="rejected")
