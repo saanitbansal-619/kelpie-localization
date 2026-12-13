@@ -56,3 +56,29 @@ def test_arrival_rejects_silence():
     from scripts.bench_tof import arrival
     with pytest.raises(ValueError):
         arrival(np.zeros(2000),1e6,500)
+
+def test_xyz_reporting():
+    from scripts.report_xyz import summarize
+    rows,stats=summarize([{"status":"candidate","actual_position_m":[0,0,0],"position_m":[.3,.4,0]},{"status":"rejected"}])
+    assert np.isclose(stats["rmse_position_m"],.5)
+    assert stats["scored_fraction"]==.5
+    assert rows[1]["position_error_m"] is None
+
+def test_four_channel_burst_pipeline():
+    from scripts.localize_capture import analyze
+    h=np.array([[.144337567,0,0],[-.072168784,.125,0],[-.072168784,-.125,0],[0,0,-.4]])
+    cfg=dict(coordinates_m=h.tolist(),channel_mapping=["H1","H2","H3","H4"],relative_offsets_s=[0]*4,geometry_verified=False,calibration_verified=False)
+    fs=1e6
+    t=np.arange(6000)/fs
+    p=np.array([.1,.2,.3])
+    delays=np.linalg.norm(h-p,axis=1)/343
+    u=t[None,:]-.001-delays[:,None]
+    x=.002*np.sin(2*np.pi*40000*u)*np.exp(-((u-.00035)/.00012)**2)*((u>=0)&(u<.0007))
+    out=analyze(t,x,fs,cfg,500,343)
+    assert len(out["signal_quality"])==4
+    assert np.allclose(out["tdoas_s"],delays-delays[0],atol=5e-6)
+    assert out["status"] in ("candidate","rejected")
+    if out["status"]=="candidate":
+        assert np.linalg.norm(np.array(out["position_m"])-p)<.05
+    else:
+        assert out["flags"]
