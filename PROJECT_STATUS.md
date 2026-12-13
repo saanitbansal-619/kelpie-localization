@@ -9,7 +9,7 @@
 | Pinger firmware | Active sketch is the Uno R4 Minima source. Upload and serial commands are reported working. Oscilloscope and acoustic checks are not recorded |
 | Pinger electrical bench | Pending. Amplifier, supply, and transducer are unspecified. D8 still needs a hardware pull-down before a driver is attached |
 | Receiving electronics | Physical integration pending |
-| Acquisition | Software and mock path present. The MSOX2014A has not been read by this repository |
+| Acquisition | Synthetic mock path present; physical USB waveform export pending |
 | Underwater localization | Not validated |
 | Bill of materials | Structured BOM in [hardware/bom](hardware/bom/README.md). Nine advisor-approved entries total $753.97 in listed order costs. Purchase, delivery, and actual cost are not verified. Hydrophone cost and several package sizes are unknown |
 
