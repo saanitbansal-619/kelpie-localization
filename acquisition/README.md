@@ -11,3 +11,10 @@ python -m acquisition.cli replay capture.npz -o capture-copy.npz
 ```
 
 No physical acquisition is implied by these tests.
+
+## Manual CSV conversion
+Inspect the original header and units first. Example only (replace labels with exact exported labels):
+
+    python -m scripts.convert_scope_csv raw.csv --time-column Time --channels CH1 CH2 --output converted.csv
+
+For four channels list CH1 CH2 CH3 CH4 in physical mapping order. Defaults assume seconds and volts; use --time-scale 0.000001 for microseconds or --voltage-scale 0.001 for millivolts only when the original units warrant it. Converter accepts a shared numeric time column, rejects malformed or nonuniform samples, and does not overwrite files. Separate-channel exports or other layouts require inspection before use. Preserve originals.
