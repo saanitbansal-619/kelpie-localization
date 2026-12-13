@@ -136,3 +136,6 @@ Global variables use 4124 bytes (12%) of dynamic memory, leaving 28644 bytes for
 No warnings or errors were reported in the sketch or `pinger_logic.h`. The Arduino core may still print its own unused-parameter warnings.
 
 <!-- END_COMPILE -->
+
+## 2026-12-13 — compilation verification
+User-reported Arduino IDE Verify output for the UNO R4 Minima: 45,340 / 262,144 bytes program storage (IDE reports 17%); 4,124 / 32,768 bytes dynamic memory (IDE reports 12%); 28,644 bytes remaining for local variables. Compilation succeeded. No board was connected; upload, runtime burst timing and electrical operation of this firmware revision remain unverified. Python regression suite at commit 11c713a: 116 passed in 4.79 s (user-reported local execution).
