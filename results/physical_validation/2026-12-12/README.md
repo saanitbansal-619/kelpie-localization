@@ -1,0 +1,7 @@
+# Physical validation — 2026-12-12
+
+Single-hydrophone air bench test, nominal 40 kHz carrier and 5 V supply. Values transcribed from archived trial CSVs, not raw waveforms. Trial 01 (old probe) excluded; Trial 01B replaces it. One ON/OFF pair per distance; 10 cm OFF approximate. Reported acquisition: 16 averages, CH2 AC coupling; bandwidth limit consistency unconfirmed.
+
+ON amplitude exceeds OFF at all five distances but is nonmonotonic. At 30 cm difference is 20 µV. No calibrated SNR, detection range, acoustic propagation or localization accuracy is established. Electrical coupling and reflections remain possible. No error bars without repeats. Next: isolated bursts and delay-versus-distance testing, then simultaneous four-channel captures.
+
+Original photographs and plots are in the separately prepared evidence archive; they are not included in this commit.
