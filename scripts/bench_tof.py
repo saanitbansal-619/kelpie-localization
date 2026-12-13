@@ -24,7 +24,7 @@ def load_capture(path, count):
     return t, x[:count], float(1/step)
 
 def arrival(x, fs, baseline, frequency=40000):
-    if fs < 5*frequency or baseline < 5*fs/frequency:
+    if not np.isfinite(fs) or not np.isfinite(frequency) or frequency <= 0 or not 0 < baseline < len(x) or fs < 5*frequency or baseline < 5*fs/frequency:
         raise ValueError("Need >=5 samples/cycle and >=5 baseline cycles")
     y = sosfilt(butter(2, [frequency*.75, frequency*1.25], fs=fs,
                        btype="bandpass", output="sos"), x-np.mean(x[:baseline]))
@@ -36,12 +36,17 @@ def arrival(x, fs, baseline, frequency=40000):
     noise = float(np.sqrt(np.mean(y[n:baseline]**2)))
     threshold = max(6*noise, .08*float(np.max(rms)), 1e-12)
     above = rms > threshold
-    hits = np.flatnonzero(np.convolve(above.astype(int), np.ones(n,dtype=int), "valid")==n)
+    counts = np.r_[0, np.cumsum(above, dtype=np.int64)]
+    hits = np.flatnonzero(counts[n:] - counts[:-n] == n)
     if not len(hits) or hits[0] < baseline:
         raise ValueError("No isolated burst after quiet baseline")
     return int(hits[0]), noise, threshold
 
 def measure(t, x, fs, baseline, speed, latency=None):
+    if not np.isfinite(speed) or speed <= 0 or (latency is not None and not np.isfinite(latency)):
+        raise ValueError("Invalid speed or latency")
+    if not 0 < baseline < len(t):
+        raise ValueError("Invalid baseline")
     ref = x[0]
     low = np.median(ref[:baseline])
     high = np.max(ref)
