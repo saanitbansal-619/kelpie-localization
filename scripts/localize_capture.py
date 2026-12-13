@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import find_peaks
 from scripts.bench_tof import load_capture, arrival
+from src.signal_quality import metrics
 from src.preprocessing import preprocess_multichannel
 from src.tdoa import estimate_tdoas
 from src.localization import localize_from_tdoa, direction_angles_deg
@@ -20,7 +21,9 @@ def analyze(t,x,fs,cfg,baseline,speed):
         raise ValueError("Invalid geometry or offsets")
     if not cfg["calibration_verified"] and np.any(offsets):
         raise ValueError("Unverified nonzero offsets")
-    arrivals=[arrival(row,fs,baseline)[0] for row in x]
+    quality=[metrics(row,fs,baseline) for row in x]
+    detections=[arrival(row,fs,baseline) for row in x]
+    arrivals=[d[0] for d in detections]
     bounds=np.linalg.norm(h-h[0],axis=1)/speed
     # Shared window; keep relative sample timing intact.
     start=max(0,min(arrivals)-round(fs*.0005))
@@ -36,6 +39,13 @@ def analyze(t,x,fs,cfg,baseline,speed):
     delays,diag=estimate_tdoas(y,fs,max_taus=bounds+np.abs(offsets),interpolation=8)
     corrected=delays-offsets
     flags=[]
+    warnings=[]
+    for i,q in enumerate(quality):
+        if q['estimated_snr_db'] is None or q['estimated_snr_db'] < 6:
+            warnings.append(f'CH{i+1}: low or undefined windowed SNR')
+        if q['dominant_frequency_hz'] is None or not 30000 <= q['dominant_frequency_hz'] <= 50000:
+            warnings.append(f'CH{i+1}: dominant frequency outside expected band')
+    warnings.append('Clipping not checked; inspect scope and ADC rails')
     for i,d in enumerate(diag):
         if d is None: continue
         peaks,_=find_peaks(d.correlation)
@@ -51,7 +61,8 @@ def analyze(t,x,fs,cfg,baseline,speed):
         flags.append("Physically impossible pairwise delay")
     out=dict(tdoas_s=delays.tolist(),corrected_tdoas_s=corrected.tolist(),
              geometry_verified=cfg["geometry_verified"],calibration_verified=cfg["calibration_verified"],
-             sound_speed_mps=speed,flags=flags,position_m=None,status="rejected")
+             sound_speed_mps=speed,flags=flags,warnings=warnings,signal_quality=quality,
+             arrival_times_s=[float(t[i]) for i in arrivals],analysis_sample_rate_hz=fs,position_m=None,status="rejected")
     if flags: return out
     result=localize_from_tdoa(h,corrected,sound_speed_mps=speed)
     if not result.success:
