@@ -1,6 +1,6 @@
 # Hardware datasheets
 
-Original manufacturer PDFs are pending manual upload to this directory. Specifications below are manufacturer ratings, not measured prototype performance.
+The three manufacturer PDFs are present in this directory. Specifications below are manufacturer ratings, not measured prototype performance.
 
 | Document | Relevant specifications |
 |---|---|
