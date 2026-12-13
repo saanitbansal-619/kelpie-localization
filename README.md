@@ -11,7 +11,7 @@ Four-hydrophone acoustic localization for a RoboSub vehicle. The Python pipeline
 | Mechanical assembly | V6 frame reported assembled. CAD is in [hardware/mechanical](hardware/mechanical/documentation/README.md). The assembly photograph is in [Mechanical prototype](#mechanical-prototype). Measured sensor coordinates are not in the repository. |
 | Pinger firmware | Uno R4 Minima sketch uploaded and serial commands reported working. See [pinger notes](hardware/pinger/documentation/README.md). |
 | Electrical bench | Pending. Driver, receiving chain, and scope captures are not recorded. |
-| Physical acquisition | Pending. The Keysight reader is implemented and covered by a mock. |
+| Physical acquisition | Pending. Manual USB waveform export is planned. |
 | Underwater localization | Pending. |
 
 Nominal array used for the selected prototype: 3+1, 250 mm triangle, 400 mm vertical separation. Nominal coordinates are not a measurement of the built frame.
@@ -27,7 +27,7 @@ Assembled V6 hydrophone frame. The photograph shows the built array. It is not a
 | Path | Contents |
 | --- | --- |
 | [src](src/) | Preprocessing, GCC-PHAT, geometry, localization |
-| [acquisition](acquisition/) | MSOX2014A reader and in-memory mock |
+| [acquisition](acquisition/) | Synthetic acquisition model and manual export guidance |
 | [simulations](simulations/) | Study runners. They read and write the result directories below |
 | [results/simulation](results/simulation/) | Recorded simulation outputs, one directory per study |
 | [results/virtual_validation](results/virtual_validation/) | Synthetic acquisition-to-localization run |
