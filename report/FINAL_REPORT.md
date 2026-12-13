@@ -94,6 +94,13 @@ The noise, waveform, geometry-pair, H4-height and joint-geometry studies are rec
 
 ## 5. Prototype and software verification
 
+### Receiving-chain specifications
+
+The Aquarian S1f hydrophone has a nominal linear frequency range of 4.4 Hz–108 kHz and receive sensitivity of −180 dBV re 1 µPa. Its typical IEPE excitation is 24 V at 4 mA. The PCB 482C05 provides 26 V excitation, adjustable current of 2–20 mA (factory setting 4 mA), and a specified frequency range of 0.1 Hz–1 MHz. These ratings support nominal compatibility at 40 kHz; actual excitation and system sensitivity have not been measured. The transmitter specification lists 40 kHz nominal frequency, but inconsistent part identifiers and the absence of an immersion rating prevent a verified underwater suitability claim.
+
+Manufacturer references: [Aquarian S1, pp. 5–6](../hardware/datasheets/Aquarian_S1_datasheet.pdf); [PCB 482/483, p. 2](../hardware/datasheets/PCB_482_483_signal_conditioners.pdf); [ultrasonic transducer, pp. 1–2, 4](../hardware/datasheets/40kHz_ultrasonic_transducer.pdf).
+
+
 The V6 frame has been assembled. The nominal upper triangle has a side length of 250 mm, and H4 is 400 mm below the triangle centroid. Actual sensing coordinates remain to be measured. The nominal geometry is therefore a design input rather than a metrology result.
 
 The offline processing tools accept standardized waveform CSV or NPZ files. The manual CSV converter requires explicit channel labels and unit scales and rejects nonuniform sample timing. TOF processing detects a transmitter reference edge and receiver burst onset. Four-channel processing uses a shared window, bandpass filtering, GCC-PHAT and the position solver. Calibration tools estimate TOF latency and relative channel offsets. Signal-quality diagnostics and reporting tools retain rejected trials.
