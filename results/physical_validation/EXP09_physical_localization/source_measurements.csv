@@ -1,0 +1,4 @@
+position,mast_distance_cm,pinger_height_cm,H1_tip_distance_cm,H2_tip_distance_cm,H3_tip_distance_cm,H4_tip_distance_cm
+P7,30,17.5,23,45.5,32,38.5
+P8,30,17.5,23.2,32,46,38.5
+P9,30,22.8,27,33,47,35
