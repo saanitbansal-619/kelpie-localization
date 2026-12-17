@@ -1,0 +1,6 @@
+# H2/H3 mapping diagnostic
+Operator confirmed distance labels were read from the frame and wiring remained unchanged throughout the final day. Original mapping H1/H2/H3/H4 = scope CH4/CH2/CH3/CH1; retrospective alternative CH4/CH3/CH2/CH1. No raw data or production configuration changed.
+
+P4–P6 archived onsets evaluated at original 343 m/s; P7–P9 at documented 345.27 m/s. Original versus alternative uncorrected TDOA MAE (us): P4 141.00/67.25; P5 233.08/38.71; P6 250.29/17.05; P7 264.02/17.80; P8 276.41/33.49; P9 275.98/33.92. Alternative mapping improves all positions. Frozen additive relative offsets fitted on P4/P5 under alternative mapping: H1 0, H2 80.23688, H3 -6.10423, H4 1.05807 us. Subtraction worsens P6 MAE to 29.00 us and pooled P7–P9 MAE from 28.91 to 41.86 us. No calibration recommended for retrospective alternative analysis.
+
+See h2_h3_training_diagnostic.csv and h2_h3_holdout_calibration.csv. Mapping hypothesis was developed after examining all positions; not blind validation. Wiring identity not independently verified; coordinate convention or distance-label mismatch remains possible. P7–P9 algebraic XYZ diagnostic mean discrepancy 4.50 cm against reconstructed tip-distance references, not independently measured accuracy. Production solver execution and reproducibility testing remain pending.
