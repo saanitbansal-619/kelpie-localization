@@ -2,13 +2,13 @@
 
 NYU Tandon School of Engineering | Senior Design | December 2026
 
-Draft for team review. Physical localization results, author details and course formatting remain pending.
+Technical report for team review. Author details and course formatting remain pending.
 
 ## Abstract
 
 This project develops a four-hydrophone acoustic localization system for the Kelpie RoboSub platform. The software estimates time differences of arrival (TDOA) using generalized cross-correlation with phase transform (GCC-PHAT), then estimates source coordinates through nonlinear least squares. A 9,000-trial geometry simulation examined five array layouts. A separate 5,400-trial study compared four, five and six hydrophones. The mechanical prototype uses a three-plus-one arrangement with a nominal 250 mm triangular baseline and 400 mm vertical separation.
 
-Preliminary bench experiments in air used a nominal 40 kHz transmitter and a 5 V supply. At five separations between 5 and 30 cm, the measured peak-to-peak receiver voltage was higher with the transmitter powered than with it disabled. These readings do not establish acoustic propagation because electrical coupling has not been excluded. The Python regression suite passed 116 tests, and the Arduino UNO R4 Minima firmware compiled successfully. Synchronized physical localization and underwater performance remain unverified.
+Air bench testing evaluated 19 transmitter-ON averaged captures and 18 OFF controls at six source positions. A retrospective H2/H3 channel reassignment, with no timing offsets or solver changes, yielded a mean XYZ discrepancy of 4.66 cm and mean angular discrepancy of 6.25 degrees against reconstructed references. All ON captures produced solver candidates; no OFF channel crossed the detection threshold. All 116 regression tests passed. Physical channel identity, independent XYZ ground truth and underwater performance remain unverified.
 
 ## 1. Introduction
 
@@ -125,13 +125,31 @@ Source: [measurements.csv](../results/physical_validation/2026-12-12/measurement
 
 The receiver voltage increased when the transmitter was powered at each recorded separation. The response was nonmonotonic, and the difference at 30 cm was only 20 µV. The ON/OFF peak-to-peak ratio is not a calibrated SNR measurement. With one pair per distance, repeatability and uncertainty cannot be quantified. Electrical coupling and reflections remain possible explanations for the observed response.
 
-The next experiment will measure burst arrival delay against known separation, followed by synchronized four-channel recordings if the receiving chain produces usable signals. Raw captures, actual sensor and source coordinates, calibration data and failed trials must be retained.
+### 6.2 Final four-channel physical evaluation
 
-## 7. Discussion and provisional conclusion
+The inverted array used approximate tip geometry: 255 mm triangle side and 326 mm vertical separation. The transmitter commanded 40 kHz bursts of 250 µs; recordings used 128 averages and exported 400 kSa/s samples. P4–P6 retained 343 m/s and P7–P9 used 345.27 m/s based on reported room temperature. Processing used an 81-tap Hamming FIR bandpass (30–50 kHz), trailing ten-sample RMS, a six-times-baseline threshold sustained for ten samples, pairwise delay bounds and the unchanged nonlinear solver. This onset-based physical method is distinct from the simulated GCC-PHAT estimator.
 
-The simulation results support the use of non-coplanar sensor geometry for unconstrained 3D localization. They also show that accurate timing does not guarantee accurate range. The assembled prototype and software provide a means of investigating these effects experimentally. The current physical evidence is limited to preliminary single-channel voltage measurements in air.
+The frame labels were used for distance measurements and wiring remained unchanged throughout the final day. A systematic reflection was observed under the originally recorded mapping. Retrospective reassignment of H2/H3 gives scope channel order 4,3,2,1; all other settings and raw data were preserved. No timing offsets were applied because fitted offsets worsened held-out timing discrepancies. Physical channel identity was not independently verified.
 
-A physical localization accuracy claim requires independently measured source coordinates, synchronized recordings and comparison of estimated positions with those coordinates. Underwater performance cannot be inferred from the air bench test. The final experimental results and conclusion will be revised after the remaining laboratory work.
+| Position | ON captures | Mean XYZ discrepancy (cm) |
+|---|---:|---:|
+| P4 | 3 | 5.90 |
+| P5 | 3 | 4.52 |
+| P6 | 3 | 4.12 |
+| P7 | 3 | 3.30 |
+| P8 | 4 | 5.21 |
+| P9 | 3 | 4.75 |
+| Overall | 19 | 4.66 |
+
+Median, 95th percentile (linear interpolation) and maximum XYZ discrepancies were 4.85, 6.12 and 6.36 cm. Mean angular discrepancy was 6.25 degrees, mean range discrepancy 3.13 cm and mean TDOA absolute error 34.64 µs. All 19 ON captures produced candidates and zero of 72 OFF channel observations crossed the threshold. Original mapping mean XYZ discrepancy was 37.53 cm; both mappings and all trials are retained in the repository. The operator ran 116 regression tests successfully in 8.53 s.
+
+![Horizontal localization projection](../results/physical_validation/EXP09_physical_localization/final_xy_projection.svg)
+
+References were reconstructed from measured tip distances and approximate geometry, not independently surveyed coordinates. The 19 captures represent six source positions and averaged waveforms, not independent single bursts. The mapping was selected retrospectively. These results establish offline air-bench localization feasibility, not independently validated underwater accuracy.
+
+## 7. Discussion and conclusion
+
+The simulation results support non-coplanar geometry and show that accurate timing does not guarantee accurate range. The assembled four-channel prototype detected averaged acoustic bursts and produced physically bounded localization candidates at six air-bench positions. A consistent retrospective channel reassignment reduced position discrepancy without changing the solver. Further work should independently verify channel identity and acoustic-center coordinates, establish timing performance on independent captures, and validate the system in its intended environment before deployment.
 
 ## Evidence and references
 
@@ -141,4 +159,4 @@ A physical localization accuracy claim requires independently measured source co
 - [December 12 experiment evidence](../results/physical_validation/2026-12-12/README.md)
 - [Bill of materials](../hardware/bom/README.md)
 
-External theoretical references, course-template formatting, complete hardware specifications, remaining simulation results and final experimental figures are pending verification.
+Final physical evidence: [EXP09](../results/physical_validation/EXP09_physical_localization/README.md), [trial-level comparison](../results/physical_validation/EXP09_physical_localization/production_mapping_comparison.csv), [summary statistics](../results/physical_validation/EXP09_physical_localization/production_mapping_summary.csv). External theoretical references, course-template formatting, author details and remaining simulation coverage are pending.
