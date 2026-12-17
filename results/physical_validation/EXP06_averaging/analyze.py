@@ -4,8 +4,8 @@ import numpy as np
 from scipy.signal import firwin,lfilter
 root=Path(__file__).resolve().parent
 rows=[]
-# December 15 wiring: scope CH1=H4, CH2=H2, CH3=H3, CH4=H1.
-HYDROPHONE_BY_SCOPE = {1:'H4', 2:'H2', 3:'H3', 4:'H1'}
+# December 15 wiring: retrospectively reconciled scope CH1=H4, CH2=H3, CH3=H2, CH4=H1.
+HYDROPHONE_BY_SCOPE = {1:'H4', 2:'H3', 3:'H2', 4:'H1'}
 for p in sorted((root/'raw').glob('*/*.csv')):
  a=np.loadtxt(p,delimiter=',',skiprows=2); t=a[:,0]; fs=1/np.median(np.diff(t)); assert a.shape==(2000,5) and np.allclose(np.diff(t),1/fs)
  for ch in range(1,5):
