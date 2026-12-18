@@ -14,6 +14,8 @@ This BOM lists the parts, fabricated pieces, and equipment for the current four-
 | --- | --- | ---: |
 | Estimated | Planning values from the Bench Electronics Setup, Pinger, and Array Frame (Probable costs) worksheets | $1,355.99 |
 | Listed order cost | The nine advisor-marked entries on the Final worksheet | $753.97 |
+| Reported printing cost | ABS $28.00 and TPU $4.00, supplied by project author | $32.00 |
+| Total documented project cost | Listed orders plus reported printing | $785.97 |
 | Confirmed actual cost | Spending supported by a receipt, invoice, or delivery record | **Not verified** |
 
 Advisor approval marks an entry for ordering. It does not show that the item was bought, delivered, or paid for. No purchase receipt, invoice, or delivery record is in the repository, so every Final entry has the status **Approved / listed for purchase** and the confirmed actual cost column is blank. A blank cost means unknown. It is not $0.00.
@@ -41,6 +43,8 @@ V2 CAD in `archive/cad_v2/` and the Uno R3 sketch in `archive/firmware_uno_r3/` 
 | G. Historical or unselected components | No listed cost | 10 | 10 |
 | **Total** | **$753.97** | **39** | **30** |
 
+The listed order totals above exclude the separately reported $32.00 printing cost. The combined documented project cost is $785.97. The original workbook retains the procurement-only baseline; the supplemental CSV records the printing costs without allocating them arbitrarily to individual parts.
+
 ## Listed purchase entries
 
 | Item ID | Item (Final worksheet wording) | Vendor | Listed order cost | Status |
@@ -60,7 +64,7 @@ Each Final entry appears once in the master BOM. Listed costs are line totals, n
 
 ## Fabricated components
 
-V6 print quantities and PVC cuts from the [manufacturing note](../mechanical/documentation/README.md). Fabrication cost, print time, and material mass are not recorded.
+V6 print quantities and PVC cuts from the [manufacturing note](../mechanical/documentation/README.md). Reported batch printing costs are $28.00 for ABS (six pieces) and $4.00 for TPU (nine pieces), totaling $32.00. Including $12.00 for PVC, documented mechanical cost is $44.00. Print time, material mass, and receipts remain unverified. See [fabrication_costs.csv](fabrication_costs.csv).
 
 | Item ID | Part | Material | Quantity |
 | --- | --- | --- | ---: |
@@ -98,7 +102,7 @@ The workbook's Verification Required sheet lists 31 items. The main open questio
 - **Hydrophones.** The four Aquarian S1f units and their cables do not appear in any worksheet. Cost, vendor, and source are unknown.
 - **Quantities and package sizes.** The number of BNC cables in the $31.98 entry (the bench sheet says four are needed), the number of PVC pipes in the $12.00 entry, and units per package for the transmitter, MOSFET module, and breadboard.
 - **Pinger parts.** Resistors, including the D8 pull-down, were estimated at $5.00 but are not in the Final list. The pinger notes still say the supply and transducer are not selected, while the Final list includes both.
-- **Fabrication.** Printing cost, material use, and as-cut PVC lengths.
+- **Fabrication.** Printing receipts, material use, and as-cut PVC lengths.
 - **Source links.** On the Pinger sheet, the Arduino cell's hyperlink points to the CN0582 page, and the 12 V supply cell's hyperlink points to a BNC-to-SMA cable listing. The BOM uses the displayed link text. The original links remain in the archived workbook.
 - **Manufacturers.** Names taken from Amazon listing titles (MOOKEERF, KAKAPOZO, HiLetgo IRF520, BOJACK, Charlotte Pipe) are marked unverified.
 
