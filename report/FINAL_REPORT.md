@@ -157,6 +157,12 @@ References were reconstructed from measured tip distances and approximate geomet
 
 The simulation results support non-coplanar geometry and show that accurate timing does not guarantee accurate range. The assembled four-channel prototype detected averaged acoustic bursts and produced physically bounded localization candidates at six air-bench positions. The final retrospective channel assignment was applied consistently without changing the solver. Further work should independently verify channel identity and acoustic-center coordinates, establish timing performance on independent captures, and validate the system in its intended environment before deployment.
 
+## Appendix A — Project costs
+
+Listed procurement totals $753.97. Reported ABS printing ($28.00) and TPU printing ($4.00) add $32.00, bringing the documented project cost to **$785.97**. Mechanical costs including PVC and printing total $44.00. Hydrophone costs and shared equipment are excluded; receipts have not been verified.
+
+Sources: [BOM](../hardware/bom/README.md) and [fabrication costs](../hardware/bom/fabrication_costs.csv).
+
 ## Evidence and references
 
 - [Repository research index](../docs/RESEARCH_INDEX.md)
