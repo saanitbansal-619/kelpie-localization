@@ -1,24 +1,14 @@
-# Project status — 2026-12-10
+# Project status — 2026-12-17
 
 | Subsystem | Status |
-| --- | --- |
-| Localization algorithms | Implemented and covered by the software tests |
-| Simulation research | Complete. Geometry, hydrophone count, noise, waveform, geometry pair, H4 height, and joint geometry studies are recorded |
-| Virtual acquisition | Complete on synthetic `FourChannelRecord` inputs. `physical_measurement` is false |
-| Mechanical frame | V6 CAD imported. Assembly and acceptance checks are reported complete by the team. Assembly photograph: `hardware/mechanical/photos/assembled_v6_frame.webp`. Measured coordinates are not in the repository |
-| Pinger firmware | Active sketch is the Uno R4 Minima source. Upload and serial commands are reported working. Oscilloscope and acoustic checks are not recorded |
-| Pinger electrical bench | Pending. Amplifier, supply, and transducer are unspecified. D8 still needs a hardware pull-down before a driver is attached |
-| Receiving electronics | Physical integration pending |
-| Acquisition | Synthetic mock path present; physical USB waveform export pending |
-| Underwater localization | Not validated |
-| Bill of materials | Structured BOM in [hardware/bom](hardware/bom/README.md). Nine advisor-approved entries total $753.97 in listed order costs. Purchase, delivery, and actual cost are not verified. Hydrophone cost and several package sizes are unknown |
+|---|---|
+| Simulation and virtual acquisition | Completed; synthetic evidence only |
+| Mechanical frame | V6 assembled; approximate bench tip geometry measured |
+| Pinger and receiving electronics | Air-bench electrical and acoustic experiments completed |
+| Physical acquisition | Manual USB exports, archived raw captures |
+| Offline localization | 19/19 ON candidates, 0/72 OFF channel detections, 4.66 cm mean XYZ discrepancy |
+| Software regression | 116 passed on verified analysis revision |
+| Underwater operation | Not validated |
+| Procurement | Listed BOM costs; actual spending not independently verified |
 
-## Evidence boundaries
-
-Keep simulation tables, virtual-validation trials, bench captures, and underwater trials in separate directories. Do not label a synthetic result as a measurement.
-
-## Not yet in the repository
-
-Measured hydrophone coordinates, wiring and signal-conditioning notes, purchase receipts or confirmed actual costs, oscilloscope captures, synchronized four-channel recordings, and an in-water localization trial.
-
-Historical simulation status: [snapshot](docs/history/PROJECT_STATUS_simulation_phase.md).
+See [final physical evidence](results/physical_validation/EXP09_physical_localization/README.md). Channel assignments were reconciled retrospectively; independent channel identity and absolute source coordinates remain unverified. Nominal vehicle geometry is separate from approximate inverted bench geometry. Historical diagnostics and raw data are preserved. No additional timing offsets or solver changes were made.
