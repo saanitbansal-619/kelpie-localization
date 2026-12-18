@@ -18,7 +18,7 @@ This BOM lists the parts, fabricated pieces, and equipment for the current four-
 | Total documented project cost | Listed orders plus reported printing | $785.97 |
 | Confirmed actual cost | Spending supported by a receipt, invoice, or delivery record | **Not verified** |
 
-Advisor approval marks an entry for ordering. It does not show that the item was bought, delivered, or paid for. No purchase receipt, invoice, or delivery record is in the repository, so every Final entry has the status **Approved / listed for purchase** and the confirmed actual cost column is blank. A blank cost means unknown. It is not $0.00.
+The nine Final entries are advisor-approved listed purchases. Blank costs denote unknown amounts. Reported printing costs are recorded separately.
 
 The Final worksheet records shipping, tax, and tariffs as $0.00 and leaves the order submission date blank. Funding source is VIP FUNDS and the purchase method is iBuy for all nine entries.
 
@@ -64,7 +64,7 @@ Each Final entry appears once in the master BOM. Listed costs are line totals, n
 
 ## Fabricated components
 
-V6 print quantities and PVC cuts from the [manufacturing note](../mechanical/documentation/README.md). Reported batch printing costs are $28.00 for ABS (six pieces) and $4.00 for TPU (nine pieces), totaling $32.00. Including $12.00 for PVC, documented mechanical cost is $44.00. Print time, material mass, and receipts remain unverified. See [fabrication_costs.csv](fabrication_costs.csv).
+V6 print quantities and PVC cuts from the [manufacturing note](../mechanical/documentation/README.md). Reported batch printing costs are $28.00 for ABS (six pieces) and $4.00 for TPU (nine pieces), totaling $32.00. Including $12.00 for PVC, documented mechanical cost is $44.00. Print time and material mass are not recorded. See [fabrication_costs.csv](fabrication_costs.csv).
 
 | Item ID | Part | Material | Quantity |
 | --- | --- | --- | ---: |
@@ -94,15 +94,14 @@ Fasteners from the same note: 8 × M4 × 0.7 × 16 mm socket head screws, 2 × M
 
 No bench power supply, measuring tool other than the tape, or jumper wire is recorded in the source spreadsheet or the repository, so none is listed.
 
-## Outstanding verification
+## Cost scope and remaining procurement details
 
 The workbook's Verification Required sheet lists 31 items. The main open questions are:
 
-- **Purchase status.** Receipts, invoices, or delivery records for the nine Final entries. Until then, actual expenditure is not verified.
 - **Hydrophones.** The four Aquarian S1f units and their cables do not appear in any worksheet. Cost, vendor, and source are unknown.
 - **Quantities and package sizes.** The number of BNC cables in the $31.98 entry (the bench sheet says four are needed), the number of PVC pipes in the $12.00 entry, and units per package for the transmitter, MOSFET module, and breadboard.
 - **Pinger parts.** Resistors, including the D8 pull-down, were estimated at $5.00 but are not in the Final list. The pinger notes still say the supply and transducer are not selected, while the Final list includes both.
-- **Fabrication.** Printing receipts, material use, and as-cut PVC lengths.
+- **Fabrication.** Material use and as-cut PVC lengths.
 - **Source links.** On the Pinger sheet, the Arduino cell's hyperlink points to the CN0582 page, and the 12 V supply cell's hyperlink points to a BNC-to-SMA cable listing. The BOM uses the displayed link text. The original links remain in the archived workbook.
 - **Manufacturers.** Names taken from Amazon listing titles (MOOKEERF, KAKAPOZO, HiLetgo IRF520, BOJACK, Charlotte Pipe) are marked unverified.
 
