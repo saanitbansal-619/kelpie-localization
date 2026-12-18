@@ -1,0 +1,13 @@
+trial,distance_cm,state,ch1_khz,ch1_vpp_v,ch2_khz,ch2_vpp_uv,ch2_status,primary_sweep
+01,15,on,40,2.563,39.670,790,frequency reported,false
+01,15,off,40,2.523,,200,low signal,false
+01B,15,on,39.93,4.83,39.29,820,frequency reported,true
+01B,15,off,39.93,4.97,,270,low signal,true
+02,20,on,39.93,4.98,40.67,550,frequency reported,true
+02,20,off,39.95,4.74,,290,low signal,true
+03,5,on,40,4.68,39.67,710,frequency reported,true
+03,5,off,40,4.69,,350,low signal,true
+04,10,on,40,4.69,,640,no edges,true
+04,10,off,40,4.69,,340,low signal,true
+05,30,on,39.95,4.95,,490,low signal,true
+05,30,off,39.93,4.97,,470,low signal,true

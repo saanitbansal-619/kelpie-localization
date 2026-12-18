@@ -1,0 +1,13 @@
+distance_cm,supply_state,original_csv,original_image,renamed_csv,renamed_image,csv_ac_rms_uV
+5,OFF,scope_40.csv,scope_39.webp,EXP02_05cm_OFF.csv,EXP02_05cm_OFF.webp,213.38
+5,ON,scope_42.csv,scope_43.webp,EXP02_05cm_ON.csv,EXP02_05cm_ON.webp,222.33
+10,OFF,scope_44.csv,scope_45.webp,EXP02_10cm_OFF.csv,EXP02_10cm_OFF.webp,196.01
+10,ON,scope_46.csv,scope_47.webp,EXP02_10cm_ON.csv,EXP02_10cm_ON.webp,233.74
+15,OFF,scope_48.csv,scope_49.webp,EXP02_15cm_OFF.csv,EXP02_15cm_OFF.webp,206.13
+15,ON,scope_50.csv,scope_51.webp,EXP02_15cm_ON.csv,EXP02_15cm_ON.webp,202.99
+20,OFF,scope_52.csv,scope_53.webp,EXP02_20cm_OFF.csv,EXP02_20cm_OFF.webp,195.97
+20,ON,scope_54.csv,scope_55.webp,EXP02_20cm_ON.csv,EXP02_20cm_ON.webp,207.55
+25,OFF,scope_56.csv,scope_57.png,EXP02_25cm_OFF.csv,EXP02_25cm_OFF.png,130.04
+25,ON,scope_58.csv,scope_59.webp,EXP02_25cm_ON.csv,EXP02_25cm_ON.webp,224.38
+30,OFF,scope_60.csv,scope_61.png,EXP02_30cm_OFF.csv,EXP02_30cm_OFF.png,79.92
+30,ON,scope_62.csv,scope_63.png,EXP02_30cm_ON.csv,EXP02_30cm_ON.png,65.71

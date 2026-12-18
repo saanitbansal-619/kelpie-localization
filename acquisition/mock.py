@@ -1,6 +1,6 @@
 """In-memory MSOX2014A that speaks the waveform queries used by the driver.
 
-The mock does not open VISA. It answers the same command strings the live
+The mock uses synthetic inputs. It answers the same command strings the live
 driver sends, including one ``:DIGitize`` and IEEE 488.2 blocks. A capture
 through the mock still runs preamble parsing and voltage scaling.
 """

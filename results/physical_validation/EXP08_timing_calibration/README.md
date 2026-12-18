@@ -1,0 +1,3 @@
+# EXP08 — Exploratory timing calibration (historical diagnostics)
+
+Final analysis uses scope channels 4,3,2,1 in H1–H4 order, selected retrospectively; physical identity is not independently verified. Fitting fixed timing offsets on P4/P5 worsened the P7–P9 timing MAE from 28.91 to 41.86 us under this assignment. Consequently no timing offsets are applied. The files in this folder are exploratory historical diagnostics, not final results; do not regenerate or cite them as production calibration. See ../EXP09_physical_localization/analyze_final.py and final_summary.csv for canonical results. Raw captures remain unchanged.

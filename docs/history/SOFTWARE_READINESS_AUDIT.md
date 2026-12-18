@@ -11,7 +11,7 @@ This document records commands that were run in this audit and the files they wr
 | Area | Path | Role |
 | --- | --- | --- |
 | Signal processing | `src/` | Chirp and pinger synthesis, DC removal, zero-phase bandpass, shared-event window, GCC-PHAT, geometry catalog, least-squares localization |
-| Acquisition | `acquisition/` | Keysight MSOX2014A reader, in-memory mock, NPZ/CSV. Live VISA is imported only when a real session is opened |
+| Acquisition | `acquisition/` | Keysight MSOX2014A reader, in-memory mock, NPZ/CSV. Historical live reader has since been retired |
 | Acquisition-to-localization | `simulations/scope_validation/` | Stated 3+1 coordinates, `FourChannelRecord` in, existing filter / GCC-PHAT / solver out |
 | Pinger firmware | `arduino_pinger/robosub_pinger/` | One sketch, `robosub_pinger.ino`, plus `pinger_logic.h` |
 | Pinger host checks | `arduino_pinger/test_pinger_logic.cpp`, `run_host_verification.ps1` | Logic tests and Uno compile. The script does not upload |
@@ -56,7 +56,7 @@ Their unit tests, which do not rewrite those folders, are included in the 99 pas
 
 | Subsystem | Result | Evidence |
 | --- | --- | --- |
-| Python package imports (`src`, `acquisition`, scope-validation, geometry and waveform pipelines) | PASS | Import check, no failures. `acquisition` imports without PyVISA |
+| Python package imports (`src`, `acquisition`, scope-validation, geometry and waveform pipelines) | PASS | Import check, no failures. `acquisition` imports successfully |
 | Preprocessing, detection, GCC-PHAT, geometry formulas, pinger waveform, noise definition | PASS | Included in the 99 passing tests |
 | Catalog localization, tetrahedron, exact TDOAs for source (3, −1.2, 2) m | PASS | Error about 2e-13 m, residual 0 |
 | Catalog localization, `three_plus_one`, same exact TDOAs | FAIL | Solver returned success at (2.001, −0.809, 1.329) m. Position error 1.266 m. Reported residual 0. The returned point's geometry TDOAs match the source TDOAs at printed microsecond precision |
@@ -65,7 +65,7 @@ Their unit tests, which do not rewrite those folders, are included in the 99 pas
 | Keysight mock versus the real record interface | PASS | Mock capture is a `FourChannelRecord`: shape (4, N), one `time_s`, one `sample_interval_s`. NPZ reload kept samples, time, and interval bit-for-bit on the 10 000-point bridge |
 | Four-channel timing metadata | PASS | Bridge: interval 3.90625 µs, time steps matched that interval, time origin 0, channel ids CH1..CH4, hydrophone ids H1..H4. One `:DIGitize CHANnel1,CHANnel2,CHANnel3,CHANnel4` |
 | Mock record into the localizer | PASS | After byte scaling, solver success and reliable were true. Position error 0.037 m and max TDOA error 0.090 µs, the same figures as the unquantized synthetic record |
-| Live MSOX2014A / VISA | NOT TESTED | PyVISA is not installed. No resource was opened. `instrument_verified` remains false |
+| Live MSOX2014A | NOT TESTED | No instrument session was opened. `instrument_verified` remains false |
 | Pinger command logic, Timer1 arithmetic, mocked `micros()` | PASS | Host report, 0 failures. Largest divider error on the 500 Hz grid: 39500 Hz requested, timer 39408.8669 Hz, −0.2307%. This is integer arithmetic at 16 MHz, not a scope reading |
 | Pinger Uno compile | PASS | arduino-cli  compile of `arduino:avr:uno`, 6936 / 403 bytes. CLI path is the Arduino IDE 2 bundle, not a `PATH` entry |
 | Pinger on a board, pins, jitter, acoustics | NOT TESTED | Host report physical checklist is NOT RUN. No upload |
@@ -155,7 +155,7 @@ Out of date relative to the code that is actually present:
 - `acquisition/HARDWARE_VALIDATION.md` still marks triangle side and absolute coordinates TBD. The design targets now exist in the CAD note and in `stated_hydrophones_m()`, and they are still not a survey.
 - `src/__init__.py` still says hardware acquisition is outside that package. That sentence matches the layout.
 
-Dependencies in `requirements.txt`: numpy, scipy, matplotlib, pytest, pyvisa. The first four imported and the suite ran. **PyVISA is not installed** in this Anaconda environment (`ModuleNotFoundError`). The mock path does not need it. `python -m acquisition.cli discover` and any `--resource` capture will fail until PyVISA and a VISA backend are installed.
+Historical audit: numpy, scipy, matplotlib and pytest imported and the suite ran. Live instrument communication was not tested; the project now uses manual waveform export.
 
 No second copy of the sketch, the solver, or GCC-PHAT turned up. The CAD directory is nested (`robosub_pvc_cad_v2/robosub_pvc_cad_v2/`). That is one design, not two competing trees. Nothing was deleted.
 
@@ -171,7 +171,7 @@ No second copy of the sketch, the solver, or GCC-PHAT turned up. The CAD directo
 
 ## Blockers before physical testing
 
-1. Install PyVISA and a working VISA backend. Confirm `python -m acquisition.cli discover` lists the MSOX2014A. This machine cannot open the scope today.
+1. Verify manual waveform export on the MSOX2014A.
 2. Do not upload the sketch until the bench plan in `arduino_pinger/TEST_PLAN.md` is in front of the operator. The compile does not program the board. D8 still needs the hardware pull-down described in the interface notes before a driver is attached. Amplifier, supply, and transducer are unspecified.
 3. Do not connect a transmitter output to the scope inputs, and do not drive an Aquarian S1f as a speaker. The S1f and PCB 482C05 are the receive chain.
 4. Survey the four acoustic centers. The metres in this audit are the design target, including the CAD tip targets, not a measurement of the built frame.
@@ -186,7 +186,7 @@ No second copy of the sketch, the solver, or GCC-PHAT turned up. The CAD directo
 
 1. Keep the historical result folders as they are.
 2. Decide the catalog `three_plus_one` failure: reject the solve when a second exact TDOA fit exists, or document that source as an ambiguous catalog case and narrow the test. Do that in its own change, then rerun only the tests that cover the solver.
-3. Install PyVISA. Run `discover` and `identify` on the MSOX2014A. Leave `instrument_verified` false until a person compares the NPZ with the scope screen.
+3. Compare exported waveforms with the scope screen before marking instrument data verified.
 4. On the bench, with the amplifier disconnected, upload the existing sketch and work the NOT RUN rows in `HOST_VERIFICATION.md`.
 5. Update `README.md` and `PROJECT_STATUS.md` so the current phase includes the pinger, the acquisition module, and the synthetic scope-validation run.
 6. After a surveyed array and a known in-water source exist, localize that NPZ with the stated coordinates and compare it with the surveyed source. That will be the first physical localization. It has not happened.
@@ -195,4 +195,4 @@ No second copy of the sketch, the solver, or GCC-PHAT turned up. The CAD directo
 
 The repository is software-ready to **start** first hardware integration. The pinger sketch compiles, the host logic tests pass, the mock scope produces a `FourChannelRecord` the localizer can consume, and the stated four-hydrophone geometry recovers the synthetic cases that were checked.
 
-It is not ready for a physical localization claim. PyVISA is missing, the scope and the board are untested, the transmitter is still a requirements document, and the coordinates are design targets. The test suite has one real failure on the catalog 3+1 array. That failure is a software caveat for the solver, and it is separate from the stated hardware coordinate list, which passed the exact-TDOA checks run here.
+It is not ready for a physical localization claim. The scope and the board are untested, the transmitter is still a requirements document, and the coordinates are design targets. The test suite has one real failure on the catalog 3+1 array. That failure is a software caveat for the solver, and it is separate from the stated hardware coordinate list, which passed the exact-TDOA checks run here.

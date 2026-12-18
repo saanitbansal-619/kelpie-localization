@@ -1,4 +1,4 @@
-"""MSOX2014A capture. One :DIGitize, then four waveform reads.
+"""Synthetic MSOX2014A protocol model. One :DIGitize, then four waveform reads.
 
 Command source: Keysight InfiniiVision 2000 X-Series Oscilloscopes
 Programmer's Guide, publication 9018-06893.
@@ -251,71 +251,6 @@ class KeysightMSOX2014A:
         raise ScopeInstrumentError(found + ["error queue did not return 0 within 30 reads"])
 
 
-class VisaSession:
-    """PyVISA transport. Importing PyVISA happens here, not in the parsers."""
-
-    backend_name = "visa"
-
-    def __init__(self, resource_name: str, timeout_s: float):
-        try:
-            import pyvisa
-            from pyvisa import errors as visa_errors
-        except ImportError as exc:
-            raise ScopeIOError(
-                "PyVISA is not installed. Install pyvisa and a VISA backend "
-                "(Keysight IO Libraries or NI-VISA) before opening a scope. "
-                "Mock capture does not need either."
-            ) from exc
-        self.commands: list[str] = []
-        self._visa_errors = visa_errors
-        self._rm = pyvisa.ResourceManager()
-        try:
-            self._inst = self._rm.open_resource(resource_name)
-        except Exception:
-            self._rm.close()
-            raise
-        self._inst.timeout = int(timeout_s * 1000)
-        self._inst.write_termination = "\n"
-        self._inst.read_termination = "\n"
-        self._closed = False
-
-    def write(self, command: str) -> None:
-        self.commands.append(command)
-        try:
-            self._inst.write(command)
-        except self._visa_errors.VisaIOError as exc:
-            self._raise(exc, command)
-
-    def query(self, command: str) -> str:
-        self.commands.append(command)
-        try:
-            return str(self._inst.query(command))
-        except self._visa_errors.VisaIOError as exc:
-            self._raise(exc, command)
-
-    def read_binary(self, command: str) -> bytes:
-        self.commands.append(command)
-        try:
-            self._inst.write(command)
-            return bytes(self._inst.read_raw())
-        except self._visa_errors.VisaIOError as exc:
-            self._raise(exc, command)
-
-    def close(self) -> None:
-        if self._closed:
-            return
-        self._closed = True
-        self._inst.close()
-        self._rm.close()
-
-    def _raise(self, exc: Exception, command: str) -> None:
-        text = f"{exc} during {command}"
-        abbreviation = getattr(exc, "abbreviation", "") or ""
-        if "TMO" in abbreviation.upper() or "TMO" in str(exc).upper():
-            raise ScopeTimeoutError(text) from exc
-        raise ScopeIOError(text) from exc
-
-
 def parse_idn(raw: str, *, allow_other_models: bool = False) -> dict[str, str]:
     parts = [item.strip() for item in raw.split(",")]
     if len(parts) < 4:
@@ -335,26 +270,3 @@ def parse_idn(raw: str, *, allow_other_models: bool = False) -> dict[str, str]:
     return identity
 
 
-def discover_resources() -> list[str]:
-    """Return VISA resource strings. Requires PyVISA and a VISA backend."""
-    try:
-        import pyvisa
-    except ImportError as exc:
-        raise ScopeIOError(
-            "PyVISA is not installed, so instruments cannot be listed. "
-            "Mock capture is still available."
-        ) from exc
-    manager = pyvisa.ResourceManager()
-    try:
-        return [str(item) for item in manager.list_resources()]
-    except Exception as exc:
-        raise ScopeIOError(f"VISA resource listing failed: {exc}") from exc
-    finally:
-        manager.close()
-
-
-def open_visa(resource_name: str, *, timeout_s: float = 30.0, allow_other_models: bool = False) -> KeysightMSOX2014A:
-    return KeysightMSOX2014A(
-        VisaSession(resource_name, timeout_s),
-        allow_other_models=allow_other_models,
-    )
