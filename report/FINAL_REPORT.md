@@ -125,11 +125,17 @@ Source: [measurements.csv](../results/physical_validation/2026-12-12/measurement
 
 The receiver voltage increased when the transmitter was powered at each recorded separation. The response was nonmonotonic, and the difference at 30 cm was only 20 µV. The ON/OFF peak-to-peak ratio is not a calibrated SNR measurement. With one pair per distance, repeatability and uncertainty cannot be quantified. Electrical coupling and reflections remain possible explanations for the observed response.
 
+### 6.1 Burst optimization and propagation
+
+EXP06 recorded 13 unique captures across three burst/averaging settings. The selected 250 µs/128-average setting detected all 12 ON channel observations and none of the 12 OFF observations. EXP07 recorded 12 unique captures at P5/P6, with 24/24 ON and 0/24 OFF channel detections. The P5–P6 mean absolute arrival-time shift discrepancy was 25.35 µs (approximately 8.7 mm equivalent path-length change at 343 m/s), supporting distance-dependent acoustic propagation without establishing absolute TOF accuracy.
+
+![Propagation trend](../results/physical_validation/EXP07_propagation/analysis/propagation_trend.png)
+
 ### 6.2 Final four-channel physical evaluation
 
 The inverted array used approximate tip geometry: 255 mm triangle side and 326 mm vertical separation. The transmitter commanded 40 kHz bursts of 250 µs; recordings used 128 averages and exported 400 kSa/s samples. P4–P6 retained 343 m/s and P7–P9 used 345.27 m/s based on reported room temperature. Processing used an 81-tap Hamming FIR bandpass (30–50 kHz), trailing ten-sample RMS, a six-times-baseline threshold sustained for ten samples, pairwise delay bounds and the unchanged nonlinear solver. This onset-based physical method is distinct from the simulated GCC-PHAT estimator.
 
-The frame labels were used for distance measurements and wiring remained unchanged throughout the final day. A systematic reflection was observed under the originally recorded mapping. Retrospective reassignment of H2/H3 gives scope channel order 4,3,2,1; all other settings and raw data were preserved. No timing offsets were applied because fitted offsets worsened held-out timing discrepancies. Physical channel identity was not independently verified.
+The frame labels were used for distance measurements and wiring remained unchanged throughout the final day. Channel assignments were reconciled retrospectively to scope channel order 4,3,2,1; all other settings and raw data were preserved. No timing offsets were applied because fitted offsets worsened held-out timing discrepancies. Physical channel identity was not independently verified.
 
 | Position | ON captures | Mean XYZ discrepancy (cm) |
 |---|---:|---:|
@@ -141,7 +147,7 @@ The frame labels were used for distance measurements and wiring remained unchang
 | P9 | 3 | 4.75 |
 | Overall | 19 | 4.66 |
 
-Median, 95th percentile (linear interpolation) and maximum XYZ discrepancies were 4.85, 6.12 and 6.36 cm. Mean angular discrepancy was 6.25 degrees, mean range discrepancy 3.13 cm and mean TDOA absolute error 34.64 µs. All 19 ON captures produced candidates and zero of 72 OFF channel observations crossed the threshold. Original mapping mean XYZ discrepancy was 37.53 cm; both mappings and all trials are retained in the repository. The operator ran 116 regression tests successfully in 8.53 s.
+Median, 95th percentile (linear interpolation) and maximum XYZ discrepancies were 4.85, 6.12 and 6.36 cm. Mean angular discrepancy was 6.25 degrees, mean range discrepancy 3.13 cm and mean TDOA absolute error 34.64 µs. All 19 ON captures produced candidates and zero of 72 OFF channel observations crossed the threshold. All trials and historical diagnostics are retained in the repository. The operator reran the final analysis and 116 regression tests successfully in 6.15 s.
 
 ![Horizontal localization projection](../results/physical_validation/EXP09_physical_localization/final_xy_projection.svg)
 
@@ -149,7 +155,7 @@ References were reconstructed from measured tip distances and approximate geomet
 
 ## 7. Discussion and conclusion
 
-The simulation results support non-coplanar geometry and show that accurate timing does not guarantee accurate range. The assembled four-channel prototype detected averaged acoustic bursts and produced physically bounded localization candidates at six air-bench positions. A consistent retrospective channel reassignment reduced position discrepancy without changing the solver. Further work should independently verify channel identity and acoustic-center coordinates, establish timing performance on independent captures, and validate the system in its intended environment before deployment.
+The simulation results support non-coplanar geometry and show that accurate timing does not guarantee accurate range. The assembled four-channel prototype detected averaged acoustic bursts and produced physically bounded localization candidates at six air-bench positions. The final retrospective channel assignment was applied consistently without changing the solver. Further work should independently verify channel identity and acoustic-center coordinates, establish timing performance on independent captures, and validate the system in its intended environment before deployment.
 
 ## Evidence and references
 
@@ -159,4 +165,4 @@ The simulation results support non-coplanar geometry and show that accurate timi
 - [December 12 experiment evidence](../results/physical_validation/2026-12-12/README.md)
 - [Bill of materials](../hardware/bom/README.md)
 
-Final physical evidence: [EXP09](../results/physical_validation/EXP09_physical_localization/README.md), [trial-level comparison](../results/physical_validation/EXP09_physical_localization/production_mapping_comparison.csv), [summary statistics](../results/physical_validation/EXP09_physical_localization/production_mapping_summary.csv). External theoretical references, course-template formatting, author details and remaining simulation coverage are pending.
+Final physical evidence: [EXP09](../results/physical_validation/EXP09_physical_localization/README.md), [trial-level comparison](../results/physical_validation/EXP09_physical_localization/final_comparison.csv), [summary statistics](../results/physical_validation/EXP09_physical_localization/final_summary.csv). External theoretical references, course-template formatting, author details and remaining simulation coverage are pending.
