@@ -65,14 +65,14 @@ The geometry study used 300 source positions, six SNR levels and five geometries
 | Linear | 0.094 | 0/300 |
 | Square planar | 0.097 | 0/300 |
 | Cross planar | 0.097 | 0/300 |
-| Tetrahedral | 0.083 | 299/300 |
-| Three plus one | 0.093 | 298/300 |
+| Tetrahedral | 0.083 | 298/300 |
+| Three plus one | 0.093 | 297/300 |
 
-Source: [geometry study summary](../simulations/geometry_study/PROFESSOR_SUMMARY.md).
+Source: [geometry study summary](../results/simulation/geometry_study/geometry_summary.csv).
 
 The median timing errors are similar across the five layouts. The difference in localization success comes primarily from geometric observability. The solver rejects the linear and planar arrays because the unconstrained three-dimensional position is ambiguous.
 
-At 20 dB, the tetrahedral and three-plus-one layouts had median angular errors of 0.14° and 0.17°, respectively, among successful solves. Their median position errors were 1.53 m and 1.62 m. The corresponding 95th-percentile angular errors were 7.15° and 4.62°. These results show why a direction estimate and a position estimate need separate evaluation. They do not establish that either layout is uniformly superior.
+At 20 dB, the tetrahedral and three-plus-one layouts had median angular errors of 0.079° and 0.112°, respectively, among successful solves. Their median position errors were 0.635 m and 0.785 m, and their 95th-percentile angular errors were 0.424° and 0.515°. These values are taken directly from the saved geometry-study CSV, rather than the separate hydrophone-count study. Direction and position accuracy must be evaluated separately.
 
 ### 4.2 Hydrophone count
 
@@ -84,7 +84,7 @@ A second study used the same 300 sources and six SNR levels to compare four, fiv
 | 5 | 0.077 | 0.551 | 298/300 |
 | 6 | 0.065 | 0.491 | 300/300 |
 
-Source: [hydrophone count study summary](../simulations/hydrophone_count_study/PROFESSOR_SUMMARY.md).
+Source: [hydrophone count study summary](../results/simulation/hydrophone_count_study/hydrophone_count_summary.csv).
 
 Additional sensors reduced the median errors under these simulated conditions. The improvement from five to six sensors was smaller than the improvement from four to five. At 0 dB, the 95th-percentile position errors were 7.82 m, 32.2 m and 16.5 m for four, five and six sensors, respectively. Additional channels therefore did not eliminate large position errors. Four channels were retained for the prototype, which matches the available four-channel acquisition chain.
 
