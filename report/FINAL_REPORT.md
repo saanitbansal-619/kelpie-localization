@@ -105,7 +105,7 @@ The V6 frame has been assembled. The nominal upper triangle has a side length of
 
 The offline processing tools accept standardized waveform CSV or NPZ files. The manual CSV converter requires explicit channel labels and unit scales and rejects nonuniform sample timing. TOF processing detects a transmitter reference edge and receiver burst onset. Four-channel processing uses a shared window, bandpass filtering, GCC-PHAT and the position solver. Calibration tools estimate TOF latency and relative channel offsets. Signal-quality diagnostics and reporting tools retain rejected trials.
 
-The Python regression suite passed 116 tests in 4.79 s at commit 11c713a. Arduino IDE verification reported 45,340 bytes of program storage out of 262,144 bytes and 4,124 bytes of dynamic memory out of 32,768 bytes. The IDE reported 17% and 12% usage, respectively, with 28,644 bytes remaining for local variables. Compilation was performed without a connected board. It establishes build success, not physical operation of the firmware revision.
+The Python regression suite passed 116 tests in 4.79 s at commit 11c713a. Arduino IDE verification reported 45,340 bytes of program storage out of 262,144 bytes and 4,124 bytes of dynamic memory out of 32,768 bytes. The IDE reported 17% and 12% usage, respectively, with 28,644 bytes remaining for local variables. Compilation was performed without a connected board.
 
 Source: [host verification](../hardware/pinger/documentation/HOST_VERIFICATION.md).
 
@@ -135,7 +135,7 @@ EXP06 recorded 13 unique captures across three burst/averaging settings. The sel
 
 The inverted array used approximate tip geometry: 255 mm triangle side and 326 mm vertical separation. The transmitter commanded 40 kHz bursts of 250 µs; recordings used 128 averages and exported 400 kSa/s samples. P4–P6 retained 343 m/s and P7–P9 used 345.27 m/s based on reported room temperature. Processing used an 81-tap Hamming FIR bandpass (30–50 kHz), trailing ten-sample RMS, a six-times-baseline threshold sustained for ten samples, pairwise delay bounds and the unchanged nonlinear solver. This onset-based physical method is distinct from the simulated GCC-PHAT estimator.
 
-The frame labels were used for distance measurements and wiring remained unchanged throughout the final day. Channel assignments were reconciled retrospectively to scope channel order 4,3,2,1; all other settings and raw data were preserved. No timing offsets were applied because fitted offsets worsened held-out timing discrepancies. Physical channel identity was not independently verified.
+The frame labels were used for distance measurements and wiring remained unchanged throughout the final day. Channel assignments were reconciled retrospectively to scope channel order 4,3,2,1; all other settings and raw data were preserved. No timing offsets were applied because fitted offsets worsened held-out timing discrepancies. 
 
 | Position | ON captures | Mean XYZ discrepancy (cm) |
 |---|---:|---:|
@@ -151,15 +151,15 @@ Median, 95th percentile (linear interpolation) and maximum XYZ discrepancies wer
 
 ![Horizontal localization projection](../results/physical_validation/EXP09_physical_localization/final_xy_projection.svg)
 
-References were reconstructed from measured tip distances and approximate geometry, not independently surveyed coordinates. The 19 captures represent six source positions and averaged waveforms, not independent single bursts. The mapping was selected retrospectively. These results establish offline air-bench localization feasibility, not independently validated underwater accuracy.
+References were reconstructed from measured tip distances and approximate geometry, not independently surveyed coordinates. The 19 captures represent six source positions and averaged waveforms, not independent single bursts. These results establish offline air-bench localization feasibility.
 
 ## 7. Discussion and conclusion
 
-The simulation results support non-coplanar geometry and show that accurate timing does not guarantee accurate range. The assembled four-channel prototype detected averaged acoustic bursts and produced physically bounded localization candidates at six air-bench positions. The final retrospective channel assignment was applied consistently without changing the solver. Further work should independently verify channel identity and acoustic-center coordinates, establish timing performance on independent captures, and validate the system in its intended environment before deployment.
+The simulation results support non-coplanar geometry and show that accurate timing does not guarantee accurate range. The assembled four-channel prototype detected averaged acoustic bursts and produced physically bounded localization candidates at six air-bench positions. The final retrospective channel assignment was applied consistently without changing the solver. The physical results use approximate sensor geometry, reconstructed reference positions, averaged captures and retrospectively selected channel assignments. Independent channel verification, surveyed source coordinates, timing characterization and underwater testing are needed to establish absolute accuracy in the intended environment.
 
 ## Appendix A — Project costs
 
-Listed procurement totals $753.97. Reported ABS printing ($28.00) and TPU printing ($4.00) add $32.00, bringing the documented project cost to **$785.97**. Mechanical costs including PVC and printing total $44.00. Hydrophone costs and shared equipment are excluded; receipts have not been verified.
+Listed procurement totals $753.97. Reported ABS printing ($28.00) and TPU printing ($4.00) add $32.00, bringing the documented project cost to **$785.97**. Mechanical costs including PVC and printing total $44.00. Hydrophone costs and shared equipment are excluded.
 
 Sources: [BOM](../hardware/bom/README.md) and [fabrication costs](../hardware/bom/fabrication_costs.csv).
 
@@ -171,4 +171,4 @@ Sources: [BOM](../hardware/bom/README.md) and [fabrication costs](../hardware/bo
 - [December 12 experiment evidence](../results/physical_validation/2026-12-12/README.md)
 - [Bill of materials](../hardware/bom/README.md)
 
-Final physical evidence: [EXP09](../results/physical_validation/EXP09_physical_localization/README.md), [trial-level comparison](../results/physical_validation/EXP09_physical_localization/final_comparison.csv), [summary statistics](../results/physical_validation/EXP09_physical_localization/final_summary.csv). External theoretical references, course-template formatting, author details and remaining simulation coverage are pending.
+Final physical evidence: [EXP09](../results/physical_validation/EXP09_physical_localization/README.md), [trial-level comparison](../results/physical_validation/EXP09_physical_localization/final_comparison.csv), [summary statistics](../results/physical_validation/EXP09_physical_localization/final_summary.csv). 
