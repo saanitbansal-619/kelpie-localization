@@ -121,7 +121,7 @@ On December 12, 2026, a single-hydrophone bench experiment in air compared the r
 | 20 | 550 | 290 | 1.8966 |
 | 30 | 490 | 470 | 1.0426 |
 
-Source: [measurements.csv](../results/physical_validation/2026-12-12/measurements.csv). The 10 cm OFF value is approximate.
+Source: [measurements.csv](../results/physical_validation/EXP00_preliminary_validation/measurements.csv). The 10 cm OFF value is approximate.
 
 The receiver voltage increased when the transmitter was powered at each recorded separation. The response was nonmonotonic, and the difference at 30 cm was only 20 µV. The ON/OFF peak-to-peak ratio is not a calibrated SNR measurement. With one pair per distance, repeatability and uncertainty cannot be quantified. Electrical coupling and reflections remain possible explanations for the observed response.
 
@@ -168,7 +168,7 @@ Sources: [BOM](../hardware/bom/README.md) and [fabrication costs](../hardware/bo
 - [Repository research index](../docs/RESEARCH_INDEX.md)
 - [Mechanical documentation](../hardware/mechanical/documentation/README.md)
 - [Physical testing guide](../docs/PHYSICAL_TESTING_GUIDE.md)
-- [December 12 experiment evidence](../results/physical_validation/2026-12-12/README.md)
+- [Preliminary Acoustic Validation (EXP00)](../results/physical_validation/EXP00_preliminary_validation/README.md)
 - [Bill of materials](../hardware/bom/README.md)
 
 Final physical evidence: [EXP09](../results/physical_validation/EXP09_physical_localization/README.md), [trial-level comparison](../results/physical_validation/EXP09_physical_localization/final_comparison.csv), [summary statistics](../results/physical_validation/EXP09_physical_localization/final_summary.csv). 
